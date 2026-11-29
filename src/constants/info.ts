@@ -1,37 +1,34 @@
 import { FieldValue } from "firebase/firestore";
 
-export const CENTER_NAME = "TRUNG TÂM TÂM LÝ GIÁO DỤC NGÔI SAO XANH";
-export const FIRST_NAME = "TRUNG TÂM TÂM LÝ GIÁO DỤC";
-export const LAST_NAME = "NGÔI SAO XANH";
-export const activeCategoryDefault = "72yiP0hy8JvWNzkfRvFC"; //HoaBanMaiEdu-Mobile
-export const indexedDBName = "NSXEdu";
+export const CENTER_NAME = "TRUNG TÂM HỖ TRỢ PHÁT TRIỂN GIÁO DỤC HOÀ NHẬP NGÔI SAO";
+export const FIRST_NAME = "TRUNG TÂM HỖ TRỢ PHÁT TRIỂN GIÁO DỤC HOÀ NHẬP";
+export const LAST_NAME = "NGÔI SAO";
+export const activeCategoryDefault = "72yiP0hy8JvWNzkfRvFC"; //NSEdu
+export const indexedDBName = "NSEdu";
 export const ADMINID = "lEb3FS0MGxYa6kanefDy3hSY94s2";
 export const fieldOrder = [
   "72yiP0hy8JvWNzkfRvFC", //Tiền ngôn ngữ
-  "bwqVFGozJmfXnIwChrcD", //Nhận thức
-  "RypjxfEWSiDlkhyfvMRt", //Ngôn ngữ hiểu
-  "sGrlMWhpSN1GXBAfztHL", //Ngôn ngữ diễn đạt
-  "Pu6SZQyd27wikZzkvLRi", //Vận động thô
-  "ecp6XI9D7tjbmcPiolmg", //Vận động tinh
-  "lAKIPjnNFfdWoK0bS4vd", //Hành vi
-  "vevLNEOgpsIPimRgnLqS", //Phát âm
-  "iaQrRpHfqbeGIJ5qSKjR", //Giác quan
-  "uhOtRMlYeF1yO3aRMfey", //Kỹ năng xã hội
-  "wVgUYmEzLBLSEIqjOfIK", //Kỹ năng chơi
-  "L2EtGPafBpvAZZw0OJO7", //Tiền học đường
-  "3KxQC0DZigFe1XI3OgnN", //Lớp 1
-  "KtTmY35r5T5jHSeq2mxS", //Lớp 2
-  "kODftziCORJlSqJPckY9", //Lớp 3
-  "i4r70ufAyoTgeEpCNISQ", //Lớp 4
-  "k0fzrSkuy94WqW7penmY", //Lớp 5
   "D9X7OJTeJaM35bAmjBXW", //ABLLS
+  "HkuzPtPgYlMooJWEnBda", //Tiếng Việt
+  "L2EtGPafBpvAZZw0OJO7", //Tiền học đường
+  "Pu6SZQyd27wikZzkvLRi", //Vận động thô
+  "RypjxfEWSiDlkhyfvMRt", //Ngôn ngữ hiểu
+  "bwqVFGozJmfXnIwChrcD", //Nhận thức
+  "ecp6XI9D7tjbmcPiolmg", //Vận động tinh
+  "iaQrRpHfqbeGIJ5qSKjR", //Giác quan
+  "sGrlMWhpSN1GXBAfztHL", //Ngôn ngữ diễn đạt
+  "lAKIPjnNFfdWoK0bS4vd", //Hành vi
+  "uhOtRMlYeF1yO3aRMfey", //Kỹ năng xã hội
+  "uvylhHHZLVTnTpfsf3n3", //Toán
+  "vevLNEOgpsIPimRgnLqS", //Phát âm
+  "wVgUYmEzLBLSEIqjOfIK", //Kỹ năng chơi
 ];
 
 export const teachlefttop = '/teachlefttop.png'
 export const teachrighttop = '/teachrighttop.png'
 export const teachleftbot = '/teachleftbot.png'
 export const teachrightbot = '/teachrightbot.png'
-export const icon512 = '/NSXEdu-icon-512x512.png'
+export const icon512 = '/NSEdu-icon-512x512.png'
 
 
 // functions

@@ -8,7 +8,7 @@ import {
 import { httpsCallable } from "firebase/functions";
 import { Message } from "iconsax-react";
 import moment from "moment";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoadingOverlay from "../../components/LoadingOverLay";
 import { colors } from "../../constants/colors";
@@ -24,7 +24,7 @@ import {
   handleToastError,
   handleToastSuccess,
 } from "../../constants/handleToast";
-import { getChildAge, getMonthRange, getRangeByKeyword } from "../../constants/info";
+import { getChildAge, getMonthRange, getRangeByKeyword, icon512 } from "../../constants/info";
 import { db, functions } from "../../firebase.config";
 import { PlanTaskModel, ReportTaskModel } from "../../models";
 import {
@@ -618,7 +618,7 @@ export default function ReportDetailScreen() {
                           <td className="d-flex align-items-center">
                             <img
                               alt="avatar"
-                              src={teacherMap[cmt.authorId]?.avatar}
+                              src={teacherMap[cmt.authorId]?.avatar || icon512}
                               className="comment-avatar"
                             />
                             <div className="fw-semibold text-green-dark">
@@ -758,6 +758,16 @@ function ReportMobileCard({
   const [content, setContent] = useState("");
   const [contentSource, setContentSource] = useState("");
   const [intervention, setIntervention] = useState(["-1", "-1"]);
+
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+  
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, [content]);
 
   useEffect(() => {
     if (item) {
@@ -924,6 +934,7 @@ function ReportMobileCard({
         <strong>Tổng kết: </strong>
         {status === "pending" ? (
           <textarea
+          ref={textareaRef}
             onChange={(e) => setContent(e.target.value)}
             className="form-control"
             placeholder="Nhập đánh giá"

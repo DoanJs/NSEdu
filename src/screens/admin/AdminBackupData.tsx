@@ -1,6 +1,9 @@
 import { useState } from "react";
 import LoadingOverlay from "../../components/LoadingOverLay";
-import { downloadJS, fetchCollection } from "../../constants/exportFirestore";
+import {
+  downloadJS,
+  fetchFirestoreBackup,
+} from "../../constants/exportFirestore";
 import "./adminbackupdata.css";
 
 export default function AdminBackupData() {
@@ -8,40 +11,42 @@ export default function AdminBackupData() {
   const [showAlert, setShowAlert] = useState(false);
 
   const handleExport = async () => {
-    setShowAlert(false)
+    if (isLoading) return;
+
+    setShowAlert(false);
+    setIsLoading(true);
+
     try {
-      // 🔹 Danh sách collection bạn muốn export
-      const collections = [
-        "Meta",
-        "carts",
-        "children",
-        "fields",
-        "interventions",
-        "planTasks",
-        "plans",
-        "reportTasks",
-        "reports",
-        "suggests",
-        "targets",
-        "users",
-        "reportSaveds",
-        'comments'
-      ];
+      // Gọi Cloud Function để backup Firestore
+      const backup = await fetchFirestoreBackup();
 
-      let allData: any = {};
-
-      setIsLoading(true);
-      for (let name of collections) {
-        const data = await fetchCollection(name);
-        allData[name] = data;
+      if (!backup.success || !backup.content) {
+        throw new Error("Dữ liệu backup không hợp lệ.");
       }
 
-      // 👉 Xuất ra file .js chứa tất cả collections
-      downloadJS(allData, "firestoreAllCollections.js");
-      setIsLoading(false);
+      // Tải file JS về thiết bị
+      downloadJS(
+        backup.content,
+        backup.filename
+      );
+
+      console.log("Backup Firestore thành công:", {
+        filename: backup.filename,
+        date: backup.dateText,
+        totalCollections: backup.totalCollections,
+        totalDocuments: backup.totalDocuments,
+      });
     } catch (error) {
+      console.error("Lỗi backup Firestore:", error);
+
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Không thể backup dữ liệu Firestore.";
+
+      alert(`Backup thất bại!\n${message}`);
+    } finally {
       setIsLoading(false);
-      console.error("Lỗi export Firestore:", error);
     }
   };
 
@@ -54,7 +59,8 @@ export default function AdminBackupData() {
             onClick={() => setShowAlert(true)}
             disabled={isLoading}
           >
-            Backup tất cả data Ngôi Sao Xanh Edu
+            <i className="bi bi-database-down me-2" />
+            Backup tất cả data Ngôi Sao Edu
           </button>
         </div>
       </div>
@@ -65,21 +71,30 @@ export default function AdminBackupData() {
         <div className="custom-modal-backdrop">
           <div className="custom-modal">
             {/* Title */}
-            <h5 className="fw-black text-danger mb-2">Xác nhận backup data</h5>
+            <h5 className="fw-black text-danger mb-2">
+              Xác nhận backup data
+            </h5>
 
             {/* Description */}
             <p className="text-green-muted small">
-              Hành động này sẽ sao lưu toàn bộ dữ liệu của hệ thống, xuất ra
-              file Js trong mục Download.
+              Hệ thống sẽ sao lưu dữ liệu Firestore
+              thông qua máy chủ và xuất thành file JS
+              để tải về thiết bị.
             </p>
 
-            {/* Plan info */}
+            {/* Backup info */}
             <div className="plan-delete-box mt-2">
               <div className="small">
-                <strong>Tên data:</strong> firestoreAllCollections
+                <strong>Tên data:</strong>{" "}
+                firestore_backup_NSEdu
               </div>
+
               <div className="small">
-                <strong>Nơi lưu:</strong> /Downloads
+                <strong>Định dạng:</strong> JavaScript (.js)
+              </div>
+
+              <div className="small">
+                <strong>Nơi lưu:</strong> Downloads
               </div>
             </div>
 
@@ -88,6 +103,7 @@ export default function AdminBackupData() {
               <button
                 className="btn action-btn-soft"
                 onClick={() => setShowAlert(false)}
+                disabled={isLoading}
               >
                 Huỷ
               </button>
@@ -95,6 +111,7 @@ export default function AdminBackupData() {
               <button
                 className="btn action-btn-primary-green"
                 onClick={handleExport}
+                disabled={isLoading}
               >
                 <i className="bi bi-download me-2" />
                 Backup Data

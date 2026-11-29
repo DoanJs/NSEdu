@@ -1,7 +1,7 @@
 import { where } from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
 import moment from "moment";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { SpinnerComponent } from "../../components";
 import LoadingOverlay from "../../components/LoadingOverLay";
@@ -736,6 +736,16 @@ function MobileGoalCard({
   fieldMap,
   targetMap,
 }: any) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+useEffect(() => {
+  const textarea = textareaRef.current;
+  if (!textarea) return;
+
+  textarea.style.height = "auto";
+  textarea.style.height = `${textarea.scrollHeight}px`;
+}, [item.total]);
+
   return (
     <article className="mobile-goal-card">
       <div className="goal-tags">
@@ -794,11 +804,13 @@ function MobileGoalCard({
         </div>
 
         <textarea
+      ref={textareaRef}
           className="form-control report-textarea mt-2"
           rows={5}
           placeholder="Nhập đánh giá, nhận xét..."
           value={item.total || ""}
           onChange={(e) => onChangeTotal(item.id, e.target.value)}
+          style={{textAlign: "justify"}}
         />
       </div>
     </article>

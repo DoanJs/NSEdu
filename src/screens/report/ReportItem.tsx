@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getDocData } from "../../constants/firebase/getDocData";
 import { InterventionModel, ReportTaskModel } from "../../models";
 import { normalizeIntervention } from "../../constants/info";
@@ -29,6 +29,16 @@ export default function ReportItem(props: Props) {
   const [content, setContent] = useState("");
   const [contentSource, setContentSource] = useState("");
   const [intervention, setIntervention] = useState(["-1", "-1"]);
+  
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+  
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, [content]);
 
   useEffect(() => {
     if (reportTask) {
@@ -177,9 +187,10 @@ export default function ReportItem(props: Props) {
           ))}
         </select>
       </td>
-      <td style={{ width: "25%" }}>
+      <td style={{ width: "25%" , textAlign:"justify" }}>
         {status === "pending" ? (
           <textarea
+      ref={textareaRef}
             style={{ textAlign: "justify" }}
             onChange={(e) => setContent(e.target.value)}
             className="form-control report-textarea"

@@ -16,7 +16,7 @@ import {
   handleToastError,
   handleToastSuccess,
 } from "../../constants/handleToast";
-import { getChildAge, getMonthRange } from "../../constants/info";
+import { getChildAge, getMonthRange, icon512 } from "../../constants/info";
 import { db, functions } from "../../firebase.config";
 import { PlanTaskModel } from "../../models";
 import {
@@ -569,7 +569,7 @@ export default function PlanDetailScreen() {
                           <td className="d-flex align-items-center">
                             <img
                               alt="avatar"
-                              src={teacherMap[cmt.authorId]?.avatar}
+                              src={teacherMap[cmt.authorId]?.avatar || icon512}
                               className="comment-avatar"
                             />
                             <div className="fw-semibold text-green-dark">

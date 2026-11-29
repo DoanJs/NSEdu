@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FIRST_NAME, LAST_NAME } from "../constants/info";
+import { FIRST_NAME, icon512, LAST_NAME } from "../constants/info";
 
 export default function Logo({ type }: { type: string }) {
   const authPage = ["login", "register", "forgotpassword"].includes(type);
@@ -12,8 +12,8 @@ export default function Logo({ type }: { type: string }) {
     >
       <div className="brand-logo overflow-hidden">
         <img
-          src="/NSXEdu-icon-512x512.png"
-          alt="Ngôi Sao Xanh"
+          src={icon512}
+          alt="Ngôi Sao"
           className="logo-img"
         />
       </div>

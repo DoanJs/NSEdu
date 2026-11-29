@@ -8,7 +8,7 @@ import { updateDocData } from "../../constants/firebase/updateDocData";
 import { Link, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth, rtdb } from "../../firebase.config";
-import { indexedDBName } from "../../constants/info";
+import { icon512, indexedDBName } from "../../constants/info";
 import { ref, remove, set } from "firebase/database";
 
 export default function UserSettingPage() {
@@ -157,7 +157,7 @@ export default function UserSettingPage() {
       <section className="setting-layout">
         <div className="profile-panel">
           <div className="avatar-box">
-            <img src={previewUrl} alt="avatar" />
+            <img src={previewUrl || icon512} alt="avatar" />
 
             <label className="upload-btn">
               Thay ảnh đại diện

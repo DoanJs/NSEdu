@@ -1,3 +1,4 @@
+import { icon512 } from '../../constants/info';
 import './splashscreen.css'
 interface Props {
   progress: number;
@@ -21,7 +22,7 @@ export default function SplashScreen({
 
               <div className="splash-logo-wrapper">
                 <img
-                  src="/NSXEdu-icon-512x512.png"
+                  src={icon512}
                   alt="Logo"
                   className="img-fluid splash-logo mb-4"
                 />
@@ -29,14 +30,13 @@ export default function SplashScreen({
 
               {/* Tên trung tâm */}
               <h1 className="splash-title">
-                TRUNG TÂM TÂM LÝ GIÁO DỤC
-              </h1>
-              <h1 className="splash-title">
-                NGÔI SAO XANH
+                TRUNG TÂM HỖ TRỢ PHÁT TRIỂN GIÁO DỤC HOÀ NHẬP NGÔI SAO
               </h1>
 
               <p className="splash-subtitle">
-                Can thiệp sớm - Hòa nhập chất lượng
+             <i className="bi bi-heart-fill" style={{color: "red"}}></i>
+             {" "} Bước nhỏ hôm nay - Thànhh công ngày mai {" "}
+              <i className="bi bi-heart-fill" style={{color: "red"}}></i>
               </p>
 
               {/* Progress */}

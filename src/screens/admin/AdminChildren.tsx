@@ -9,7 +9,7 @@ import {
   handleToastError,
   handleToastSuccess,
 } from "../../constants/handleToast";
-import { convertTimestampToDateInput } from "../../constants/info";
+import { convertTimestampToDateInput, icon512 } from "../../constants/info";
 import { uploadChildAvatar } from "../../constants/uploadAvatar";
 import { functions } from "../../firebase.config";
 import { ChildrenModel, UserModel } from "../../models";
@@ -121,7 +121,7 @@ export default function ChildrenScreen() {
 
     const data = {
       fullName: form.fullName,
-      avatar: avatarPreview || "/NSXEdu-icon-512x512.png",
+      avatar: avatarPreview || icon512,
       status: form.status,
       shortName: form.shortName,
       birth: form.birth,
@@ -527,7 +527,7 @@ export default function ChildrenScreen() {
                 <span>Ảnh đại diện:</span>
                 <div className="text-center mb-2">
                   <img
-                    src={avatarPreview || "/NSXEdu-icon-512x512.png"}
+                    src={avatarPreview || icon512}
                     className="child-avatar me-3"
                     alt="avatar"
                   />

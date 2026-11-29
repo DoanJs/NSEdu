@@ -10,7 +10,7 @@ import {
   handleToastError,
   handleToastSuccess,
 } from "../../constants/handleToast";
-import { getChildAge, indexedDBName } from "../../constants/info";
+import { getChildAge, icon512, indexedDBName } from "../../constants/info";
 import { useFirestoreWithMetaCondition } from "../../constants/useFirestoreWithMetaCondition";
 import { auth, db, rtdb } from "../../firebase.config";
 import { ChildrenModel } from "../../models";
@@ -18,8 +18,6 @@ import { useChildrenStore, useTeacherStore, useUserStore } from "../../zustand";
 import "./children.css";
 import "./children_updated.css";
 import "./CTV.css";
-import { data_targets } from "../../constants/database/targets";
-import { data_fields } from "../../constants/database/fields";
 
 export default function HomeStudentsBootstrapGreen() {
   const navigate = useNavigate();
@@ -201,7 +199,7 @@ export default function HomeStudentsBootstrapGreen() {
               <Link to="/setting">
                 <img
                   className="home-teacher-avatar"
-                  src={user?.avatar || "/NSXEdu-icon-512x512.png"}
+                  src={user?.avatar || icon512}
                   alt="Ảnh đại diện giáo viên"
                 />
               </Link>
@@ -474,7 +472,7 @@ function ChildCard({
       <article className="child-card">
         <div className="child-image-wrap">
           <img
-            src={child.avatar || "/NSXEdu-icon-512x512.png"}
+            src={child.avatar || icon512}
             alt={child.fullName}
             className="child-image"
           />

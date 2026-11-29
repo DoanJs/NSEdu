@@ -15,6 +15,7 @@ import {
   WidthType,
 } from "docx";
 import { saveAs } from "file-saver";
+import { icon512 } from "./info";
 
 type ReportRow = {
   field: string;
@@ -34,18 +35,50 @@ const border = {
   right: { style: BorderStyle.SINGLE, size: 1 },
 };
 
+// const p = (
+//   text: string,
+//   options?: {
+//     bold?: boolean;
+//     center?: boolean;
+//     italic?: boolean;
+//     size?: number;
+//     color?: string;
+//   },
+// ) =>
+//   new Paragraph({
+//     alignment: options?.center ? AlignmentType.CENTER : AlignmentType.LEFT,
+//     children: String(text || "")
+//       .split(/\r?\n/)
+//       .flatMap((line, index, arr) => [
+//         new TextRun({
+//           text: line,
+//           bold: options?.bold,
+//           italics: options?.italic,
+//           size: options?.size || 22,
+//           color: options?.color,
+//           font: "Times New Roman",
+//         }),
+//         ...(index < arr.length - 1 ? [new TextRun({ break: 1 })] : []),
+//       ]),
+//   });
+
 const p = (
   text: string,
   options?: {
     bold?: boolean;
     center?: boolean;
+    justify?: boolean;
     italic?: boolean;
     size?: number;
     color?: string;
   },
 ) =>
   new Paragraph({
-    alignment: options?.center ? AlignmentType.CENTER : AlignmentType.LEFT,
+    alignment: options?.center
+      ? AlignmentType.CENTER
+      : options?.justify
+        ? AlignmentType.JUSTIFIED
+        : AlignmentType.LEFT,
     children: String(text || "")
       .split(/\r?\n/)
       .flatMap((line, index, arr) => [
@@ -61,12 +94,45 @@ const p = (
       ]),
   });
 
+// const cell = (
+//   text: string,
+//   width: number,
+//   options?: {
+//     bold?: boolean;
+//     center?: boolean;
+//     rowSpan?: number;
+//     columnSpan?: number;
+//     verticalTop?: boolean;
+//     italic?: boolean;
+//     size?: number;
+//   },
+// ) =>
+//   new TableCell({
+//     width: { size: width, type: WidthType.PERCENTAGE },
+//     rowSpan: options?.rowSpan,
+//     columnSpan: options?.columnSpan,
+//     verticalAlign: options?.verticalTop
+//       ? VerticalAlign.TOP
+//       : VerticalAlign.CENTER,
+//     margins: { top: 80, bottom: 80, left: 80, right: 80 },
+//     borders: border,
+//     children: [
+//       p(text, {
+//         bold: options?.bold,
+//         center: options?.center,
+//         italic: options?.italic,
+//         size: options?.size || 22,
+//       }),
+//     ],
+//   });
+
 const cell = (
   text: string,
   width: number,
   options?: {
     bold?: boolean;
     center?: boolean;
+    justify?: boolean;
     rowSpan?: number;
     columnSpan?: number;
     verticalTop?: boolean;
@@ -87,6 +153,7 @@ const cell = (
       p(text, {
         bold: options?.bold,
         center: options?.center,
+        justify: options?.justify,
         italic: options?.italic,
         size: options?.size || 22,
       }),
@@ -108,7 +175,7 @@ const groupByField = (rows: ReportRow[]) => {
 };
 
 const getLogoBuffer = async () => {
-  const res = await fetch("/NSXEdu-icon-512x512.png");
+  const res = await fetch(icon512);
   return await res.arrayBuffer();
 };
 
@@ -135,13 +202,13 @@ export async function exportReportDocx(data: {
           rowSpan: 2,
           size: 23,
         }),
-        cell("Mục tiêu/Hoạt động\ntrọng tâm", 30, {
+        cell("Mục tiêu/Nội dung\ntrọng tâm", 20, {
           bold: true,
           center: true,
           rowSpan: 2,
           size: 23,
         }),
-        cell("Chiến lược", 20, {
+        cell("Hoạt động/chiến lược", 30, {
           bold: true,
           center: true,
           rowSpan: 2,
@@ -199,12 +266,14 @@ export async function exportReportDocx(data: {
                 ]
               : []),
 
-            cell(`${itemIndex + 1}. ${item.target}`, 30, {
+            cell(`${itemIndex + 1}. ${item.target}`, 20, {
               verticalTop: true,
+          justify: true,
             }),
 
-            cell(item.content || "", 20, {
+            cell(item.content || "", 30, {
               verticalTop: true,
+          justify: true,
             }),
 
             // cell("", 3.2, { center: true }),
@@ -217,7 +286,8 @@ export async function exportReportDocx(data: {
             cell(item.intervention3 || "", 4, { center: true }),
             cell(item.intervention4 || "", 4, { center: true }),
 
-            cell(item.total || "", 19, { verticalTop: true }),
+            cell(item.total || "", 19, { verticalTop: true ,
+          justify: true,}),
           ],
         }),
       );
@@ -257,7 +327,7 @@ export async function exportReportDocx(data: {
             borders: border,
             verticalAlign: VerticalAlign.CENTER,
             children: [
-              p("TRUNG TÂM TÂM LÝ - GIÁO DỤC NGÔI SAO XANH", {
+              p("TRUNG TÂM HỖ TRỢ PHÁT TRIỂN GIÁO DỤC HOÀ NHẬP NGÔI SAO", {
                 bold: true,
                 color: "008000",
                 size: 28,

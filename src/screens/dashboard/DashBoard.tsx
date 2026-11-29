@@ -22,6 +22,7 @@ import {
   getChildAge,
   getOnlineStatus,
   handleCommentTotal,
+  icon512,
   indexedDBName,
 } from "../../constants/info";
 import { useFirestoreWithMeta } from "../../constants/useFirestoreWithMeta";
@@ -57,7 +58,6 @@ import {
   useViolationStore,
 } from "../../zustand";
 
-const logoUrl = "/NSXEdu-icon-512x512.png";
 
 export default function DashBoard() {
   const navigate = useNavigate();
@@ -497,7 +497,7 @@ export default function DashBoard() {
               onClick={() => setOpenLeft(!openLeft)}
             >
               <InfoBox
-                image={user?.avatar || logoUrl}
+                image={user?.avatar || icon512}
                 title={user?.fullName || "Cô giáo"}
                 subtitle={user?.position || "Chuyên viên Tâm lý"}
                 user
@@ -631,12 +631,12 @@ export default function DashBoard() {
           </div>
 
           <div className="sidebar-footer">
-            <strong className="slogan">Can thiệp sớm</strong>
+            <strong className="slogan">Bước nhỏ hôm nay</strong>
             <div className="heart">
               {/* <i className="bi bi-heart-pulse-fill"></i> */}
-              <i className="bi bi-stars" style={{ color: "#168B5C" }}></i>
+              <i className="bi bi-balloon-heart-fill" style={{color: "#168B5C"}}></i>
             </div>
-            <strong className="slogan">Hòa nhập chất lượng</strong>
+            <strong className="slogan">Thành công ngày mai</strong>
           </div>
         </aside>
 
@@ -648,7 +648,7 @@ export default function DashBoard() {
 
             <InfoBox
               className="user-info-box"
-              image={child?.avatar || logoUrl}
+              image={child?.avatar || icon512}
               title={child?.fullName || "Child Name"}
               subtitle={getChildAge(child?.birth) || "Chưa xác định"}
             />
@@ -693,7 +693,7 @@ export default function DashBoard() {
             <div className="user-dropdown-wrapper" ref={menuRef}>
               <div className="user-trigger" onClick={() => setOpen(!open)}>
                 <InfoBox
-                  image={user?.avatar || logoUrl}
+                  image={user?.avatar || icon512}
                   title={user?.fullName || "Cô giáo"}
                   subtitle={user?.position || "Chuyên viên Tâm lý"}
                   user

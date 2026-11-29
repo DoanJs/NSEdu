@@ -27,6 +27,9 @@ export default function AdminTeacher() {
   const [form, setForm] = useState({
     id: "",
     fullName: "",
+    shortName: "",
+    phone: "",
+    birth: "",
     avatar: "",
     email: "",
     position: "",
@@ -78,11 +81,15 @@ export default function AdminTeacher() {
       setForm({
         id: teacherEdit.id || "",
         fullName: teacherEdit.fullName || "",
+        shortName: teacherEdit.shortName || "",
+        birth: teacherEdit.birth || "",
+        phone: teacherEdit.phone || "",
         avatar: teacherEdit.avatar || "",
         email: teacherEdit.email || "",
         position: teacherEdit.position || "",
         role: teacherEdit.role || "",
         telegramChatId: teacherEdit.telegramChatId || "",
+
       });
     }
   }, [teacherEdit]);
@@ -93,6 +100,9 @@ export default function AdminTeacher() {
       id: "",
       fullName: "",
       avatar: "",
+      shortName: "",
+      phone: "",
+      birth: "",
       email: "",
       position: "",
       role: "",
@@ -107,10 +117,10 @@ export default function AdminTeacher() {
       email: form.email,
       position: form.position,
       role: form.role,
-      telegramChatId: "",
-      shortName: "",
-      phone: "",
-      birth: "",
+      telegramChatId: form.telegramChatId,
+      shortName: form.shortName,
+      phone: form.phone,
+      birth: form.birth,
       id: form.id,
     };
 
@@ -382,6 +392,7 @@ export default function AdminTeacher() {
 
                 <label className="form-label">Avatar:</label>
                 <input
+                placeholder="Liên hệ Admin để lấy url avatar ảnh…"
                   className="form-control mb-2"
                   value={form.avatar}
                   onChange={(e) => setForm({ ...form, avatar: e.target.value })}
@@ -417,8 +428,8 @@ export default function AdminTeacher() {
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
                 >
                   <option value="">Chọn</option>
-                  <option value="teacher">teacher</option>
-                  <option value="admin">admin</option>
+                  <option value="teacher">Giáo viên</option>
+                  <option value="admin">Admin</option>
                 </select>
 
                 <label className="form-label">TelegramChatId:</label>

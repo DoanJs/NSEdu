@@ -1,5 +1,5 @@
 import { InterventionModel } from "../../models";
-
+import {useEffect, useRef} from "react"
 interface Props {
   addReport: any;
   interventions: InterventionModel[];
@@ -20,6 +20,16 @@ export default function AddReportItem(props: Props) {
     fieldMap,
     targetMap,
   } = props;
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+useEffect(() => {
+  const textarea = textareaRef.current;
+  if (!textarea) return;
+
+  textarea.style.height = "auto";
+  textarea.style.height = `${textarea.scrollHeight}px`;
+}, [addReport.total]);
 
   return (
     <tr>
@@ -72,11 +82,13 @@ export default function AddReportItem(props: Props) {
       <td className="observe-cell">
         <div className="summary-ai-wrap">
           <textarea
+      ref={textareaRef}
             className="form-control report-textarea"
             rows={4}
             placeholder="Nhập đánh giá, nhận xét..."
             value={addReport.total || ""}
             onChange={(e) => onChangeTotal(addReport.id, e.target.value)}
+          style={{textAlign: "justify"}}
           />
 
           <button

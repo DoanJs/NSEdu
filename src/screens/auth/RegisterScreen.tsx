@@ -236,10 +236,10 @@ export default function RegisterBootstrapGreen() {
                 <button
                   type="button"
                   className={`role-btn ${role === "admin" ? "active" : ""}`}
-                  onClick={() => setRole("admin")}
+                  onClick={() => setRole("parent")}
                 >
                   <i className="bi bi-person-gear me-2" />
-                  Quản lý
+                  Phụ huynh
                 </button>
               </div>
 
