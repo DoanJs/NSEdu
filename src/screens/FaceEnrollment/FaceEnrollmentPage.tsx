@@ -275,9 +275,6 @@ export default function FaceEnrollmentPage({
 
     const token = await user.getIdToken(true);
 
-    console.log("Firebase UID:", user.uid);
-    console.log("Token tồn tại:", Boolean(token));
-
     try {
       const fn = httpsCallable<
         { targetUid: string; imageData: string },
@@ -311,12 +308,12 @@ export default function FaceEnrollmentPage({
       <header className="hbm-enroll__top">
         <div className="hbm-enroll__brand">
          <Link to='/'> {logoSrc ? (
-            <img src={logoSrc} alt="Logo NSX - Education" />
+            <img src={logoSrc} alt="Logo NSEdu" />
           ) : (
             <span className="hbm-enroll__flower">✿</span>
           )}</Link>
           <div>
-            <strong>NSX - Education</strong>
+            <strong>Nhận diện FaceID giáo viên</strong>
             <small>Can thiệp sớm cho trẻ có nhu cầu đặc biệt</small>
           </div>
         </div>
@@ -333,7 +330,7 @@ export default function FaceEnrollmentPage({
         <div className="hbm-enroll__hero">
           <div className="hbm-enroll__heroicon">▣</div>
           <div>
-            <h1>Đăng ký khuôn mặt giáo viên</h1>
+            <h1>Đăng ký khuôn mặt</h1>
             <p>
               Thiết lập dữ liệu nhận diện để chấm công bằng GPS và khuôn mặt.
             </p>

@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "./components";
 import { handleToastWarn } from "./constants/handleToast";
-import { ADMINID } from "./constants/info";
 import { auth, db, functions } from "./firebase.config";
 import AdminScreen from "./screens/admin/AdminScreen";
 import ForgotPasswordBootstrapGreen from "./screens/auth/ForgotPasswordScreen";
@@ -43,6 +42,7 @@ import { AdminAttendancePage } from "./screens/admin/AdminAttendance_2_luo_1_co_
 import ChildrenMonthlyHoursPage from "./screens/TeachingAttendance/Total/ChildrenMonthlyHoursPage";
 import UserSettingPageAvatar from "./screens/setting/UserSettingPageAvatar";
 import ChangePasswordAvatar from "./screens/dashboard/ChangePasswordAvatar";
+import { icon512 } from "./constants/info";
 
 type AuthState = {
   user: User | null;
@@ -209,7 +209,7 @@ export default function App() {
                 auth={auth}
                 db={db}
                 functions={functions}
-                logoSrc="/NSXEdu-icon-512x512.png"
+                logoSrc={icon512}
               />
             ) : (
               <Navigate to="/login" replace />
