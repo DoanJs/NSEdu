@@ -3,7 +3,6 @@ import { doc, getDoc, type Firestore } from "firebase/firestore";
 import type { Functions } from "firebase/functions";
 import {
   AlertCircle,
-  Check,
   CheckCircle2,
   Fingerprint,
   MapPin,
@@ -19,9 +18,9 @@ import { Link } from "react-router-dom";
 import "./attendance.css";
 import {
   createAttendanceAdapter,
+  type Action,
   type Geo,
   type Shift,
-  type Action,
   type SiteId,
 } from "./attendanceAdapter";
 
@@ -31,11 +30,66 @@ const empty = (): Daily => ({
   morning: { checkIn: null, checkOut: null },
   afternoon: { checkIn: null, checkOut: null },
 });
+const SLOTS: {
+  shift: Shift;
+  action: Action;
+  title: string;
+  time: string;
+  limit: number;
+  kind: "late" | "early";
+  window: string;
+}[] = [
+  {
+    shift: "morning",
+    action: "checkIn",
+    title: "Sáng · Chấm vào",
+    time: "08:05",
+    limit: 485,
+    kind: "late",
+    window: "07:40 – 08:05 (sau 08:05 tính đi muộn)",
+  },
+  {
+    shift: "afternoon",
+    action: "checkOut",
+    title: "Chiều · Chấm ra",
+    time: "17:00",
+    limit: 1020,
+    kind: "early",
+    window: "17:00 – 17:30 (trước 17:00 tính về sớm)",
+  },
+];
+// Chỉ phục vụ hiển thị; dữ liệu báo cáo cần được tính/lưu trên server.
+function timeStatus(recordedAt: string, slot: (typeof SLOTS)[number]) {
+  const date = new Date(recordedAt);
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (key: string) =>
+    Number(parts.find((p) => p.type === key)?.value || 0);
+  const actualSeconds = get("hour") * 3600 + get("minute") * 60 + get("second");
+  const limitSeconds = slot.limit * 60;
+  const diffSeconds =
+    slot.kind === "late"
+      ? actualSeconds - limitSeconds
+      : limitSeconds - actualSeconds;
+  const minutes = Math.max(0, Math.ceil(diffSeconds / 60));
+  return {
+    minutes,
+    wrong: diffSeconds > 0,
+    label: slot.kind === "late" ? "Đi muộn" : "Về sớm",
+  };
+}
+
 // Một cơ sở duy nhất; giữ nguyên ID cs1 để tương thích Cloud Functions và Firestore.
 const site = {
   id: "cs1" as SiteId,
   name: "Cơ sở làm việc",
-  address: "Ngôi Sao Xanh Education",
+  address: "Trung tâm Ngôi Sao - Cơ sở Lai Châu",
   image: "/images/attendance/cs1.jpg",
 };
 
@@ -297,7 +351,9 @@ export default function AttendancePage({
     // Đọc đúng 2 document theo ID cố định, không cần query cả collection.
     const results = await Promise.allSettled(
       slots.map(({ shift, action }) =>
-        getDoc(doc(db, "faceAttendance", `${user.uid}_${day}_${shift}_${action}`)),
+        getDoc(
+          doc(db, "faceAttendance", `${user.uid}_${day}_${shift}_${action}`),
+        ),
       ),
     );
     const next = empty();
@@ -314,9 +370,11 @@ export default function AttendancePage({
       const snap = result.value;
       if (!snap.exists()) return;
       const x = snap.data();
-      if (x.uid !== user.uid || x.shift !== shift || x.action !== action) return;
+      if (x.uid !== user.uid || x.shift !== shift || x.action !== action)
+        return;
       const raw = x.recordedAt;
-      const at = raw?.toDate?.()?.toISOString?.() ||
+      const at =
+        raw?.toDate?.()?.toISOString?.() ||
         (typeof raw === "string" ? raw : "");
       next[shift][action] = { attendanceId: snap.id, recordedAt: at };
     });
@@ -393,8 +451,8 @@ export default function AttendancePage({
   }
   async function begin(shift: Shift, action: Action) {
     if (busy || daily[shift][action]) return;
-    if (action === "checkOut" && !daily.morning.checkIn) {
-      setError("Cần chấm công vào trước khi chấm công ra.");
+    if (shift === "afternoon" && !daily.morning.checkIn) {
+      setError("Bạn cần chấm công sáng vào trước khi chấm chiều ra.");
       return;
     }
     cancelled.current = false;
@@ -566,7 +624,13 @@ export default function AttendancePage({
         );
         console.info("[FaceAttendance] finishFaceAttendance resolved");
         if (cancelled.current) return;
-        const detail = `Đã ghi nhận ${currentPending.action === "checkIn" ? "vào" : "ra"} ca ${currentPending.shift === "morning" ? "sáng" : "chiều"} lúc ${clock(saved.recordedAt)}.`;
+        const slot = SLOTS.find(
+          (s) =>
+            s.shift === currentPending.shift &&
+            s.action === currentPending.action,
+        )!;
+        const status = timeStatus(saved.recordedAt, slot);
+        const detail = `Đã ghi nhận ${currentPending.action === "checkIn" ? "vào" : "ra"} ca ${currentPending.shift === "morning" ? "sáng" : "chiều"} lúc ${clock(saved.recordedAt)}.${status?.wrong ? ` Ngoài giờ quy định: ${status.label.toLowerCase()} ${status.minutes} phút (mốc ${slot.time}).` : " Đúng giờ quy định."}`;
         // Không chờ Firestore refresh để hiển thị thành công.
         close();
         setDaily((previous) => ({
@@ -596,8 +660,13 @@ export default function AttendancePage({
       if (!verificationStarted) stopped = true;
     };
   }, [phase, cameraReady, pending, expiresAt, adapter]);
-  const completed = (["morning", "afternoon"] as const).reduce(
-    (count, shift) => count + Number(shift === "morning" ? !!daily[shift].checkIn : !!daily[shift].checkOut),
+  const [, setClockTick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setClockTick((v) => v + 1), 15000);
+    return () => clearInterval(timer);
+  }, []);
+  const completed = SLOTS.reduce(
+    (count, slot) => count + Number(!!daily[slot.shift][slot.action]),
     0,
   );
   if (!ready)
@@ -620,14 +689,14 @@ export default function AttendancePage({
         <header className="hbm-attendance__top">
           <div className="hbm-attendance__brand">
             <Link to="/" className="hbm-attendance__brand-icon">
-              {logoSrc ? <img src={logoSrc} alt="NSXEdu" /> : "NSXEdu"}
+              {logoSrc ? <img src={logoSrc} alt="NSEdu" /> : "NSEdu"}
             </Link>
             <div>
               <span className="hbm-attendance__brand-name">
-                NGÔI SAO XANH EDUCATION
+                NGÔI SAO EDUCATION
               </span>
               <span className="hbm-attendance__brand-sub">
-                NSXEdu · Chấm công thông minh
+                NSEdu · Chấm công thông minh
               </span>
             </div>
           </div>
@@ -671,7 +740,7 @@ export default function AttendancePage({
             </h1>
             <p>
               Chấm công qua ba lớp GPS, Passkey và nhận diện khuôn mặt AI, ghi
-              nhận giờ vào và ra ca của bạn.
+              nhận 2 lượt mỗi ngày: sáng vào và chiều ra.
             </p>
           </div>
           <div className="hbm-attendance__hero-symbol">
@@ -696,7 +765,10 @@ export default function AttendancePage({
           <div className="hbm-attendance__section-title">
             <MapPin size={18} /> Cơ sở làm việc
           </div>
-          <div className="hbm-site-grid hbm-site-grid--single" aria-label="Cơ sở làm việc">
+          <div
+            className="hbm-site-grid hbm-site-grid--single"
+            aria-label="Cơ sở làm việc"
+          >
             <div className="hbm-site-card is-selected hbm-site-card--fixed">
               <SitePhoto src={site.image} name={site.name} />
               <span className="hbm-site-card-badge">
@@ -766,41 +838,92 @@ export default function AttendancePage({
         </section>
         <div className="hbm-attendance__section-heading">
           <h2>Chấm công hôm nay</h2>
-          <span>2 lượt/ngày · Vào sáng – Ra chiều</span>
+          <span>2 lượt/ngày · Sáng vào, chiều ra</span>
         </div>
-        {(["morning", "afternoon"] as const).map((shift) => {
-          const am = shift === "morning";
-          const action: Action = am ? "checkIn" : "checkOut";
+        <p className="hbm-attendance__schedule-note">
+          Sáng vào trước 08:05; chiều ra sau 17:00. Ngoài mốc quy định, hệ thống ghi nhận số phút đi muộn, về sớm và báo cho Giám đốc.
+        </p>
+        {SLOTS.map((slot) => {
+          const { shift, action } = slot;
           const entry = daily[shift][action];
-          const canStart = am || !!daily.morning.checkIn;
+          const status = entry ? timeStatus(entry.recordedAt, slot) : null;
+          const am = shift === "morning";
           return (
-            <section key={shift} className={`hbm-attendance__shift ${entry ? "hbm-attendance__shift--done" : ""}`}>
+            <section
+              key={`${shift}-${action}`}
+              className={`hbm-attendance__shift ${entry ? "hbm-attendance__shift--done" : ""}`}
+            >
               <div className="hbm-attendance__shift-head">
-                <div className={`hbm-attendance__shift-icon ${am ? "hbm-attendance__shift-icon--am" : "hbm-attendance__shift-icon--pm"}`}>
+                <div
+                  className={`hbm-attendance__shift-icon ${am ? "hbm-attendance__shift-icon--am" : "hbm-attendance__shift-icon--pm"}`}
+                >
                   {am ? <Sun size={25} /> : <Sunset size={25} />}
                 </div>
                 <div className="hbm-attendance__shift-label">
-                  <strong>{am ? "Chấm vào buổi sáng" : "Chấm ra buổi chiều"}</strong>
-                  <span>GPS + Passkey + SFace</span>
+                  <strong>{slot.title}</strong>
+                  <span>
+                    Giờ quy định: {am ? "Trước 08:05" : "Sau 17:00"} · GPS + Passkey + AI
+                  </span>
                 </div>
-                <span className={`hbm-attendance__status ${entry ? "hbm-attendance__status--done" : ""}`}>
-                  {entry ? <><Check size={13} /> Hoàn thành</> : "Chưa chấm"}
+                <span
+                  className={`hbm-attendance__status ${entry && !status?.wrong ? "hbm-attendance__status--done" : ""} ${status?.wrong ? "hbm-attendance__status--wrong" : ""}`}
+                >
+                  {entry
+                    ? status?.wrong
+                      ? "Sai giờ"
+                      : "Đúng giờ"
+                    : "Chưa chấm"}
                 </span>
               </div>
-              <div className="hbm-attendance__shift-actions">
-                <div className="hbm-attendance__shift-bottom">
-                  <div>
-                    <small>{am ? "GIỜ VÀO SÁNG" : "GIỜ RA CHIỀU"}</small>
-                    <strong className="hbm-attendance__timestamp">{clock(entry?.recordedAt)}</strong>
-                  </div>
-                  <button type="button"
-                    disabled={busy || !!entry || !canStart || passkeyStatus !== "registered"}
-                    onClick={() => void begin(shift, action)}>
-                    {entry ? <><CheckCircle2 size={18} /> Đã ghi nhận</> :
-                      <><ScanFace size={18} /> {am ? "Chấm vào" : "Chấm ra"}</>}
-                  </button>
+              <div className="hbm-attendance__shift-bottom">
+                <div>
+                  <small>
+                    GIỜ {action === "checkIn" ? "VÀO" : "RA"}{" "}
+                    {am ? "SÁNG" : "CHIỀU"}
+                  </small>
+                  <strong className="hbm-attendance__timestamp">
+                    {clock(entry?.recordedAt)}
+                  </strong>
                 </div>
+                <button
+                  type="button"
+                  disabled={
+                    busy ||
+                    !!entry ||
+                    passkeyStatus !== "registered" ||
+                    (!am && !daily.morning.checkIn)
+                  }
+                  onClick={() => void begin(shift, action)}
+                >
+                  {entry ? (
+                    <>
+                      <CheckCircle2 size={18} /> Đã ghi nhận
+                    </>
+                  ) : !am && !daily.morning.checkIn ? (
+                    <>
+                      <AlertCircle size={18} /> Chưa chấm vào
+                    </>
+                  ) : (
+                    <>
+                      <ScanFace size={18} />{" "}
+                      {action === "checkIn" ? "Chấm vào" : "Chấm ra"}
+                    </>
+                  )}
+                </button>
               </div>
+
+              {status?.wrong && (
+                <div className="hbm-attendance__time-warning" role="status">
+                  <AlertCircle size={17} /> Ngoài giờ quy định: {status.label}{" "}
+                  {status.minutes} phút. Mốc {slot.time}, thực tế{" "}
+                  {clock(entry?.recordedAt)}.
+                </div>
+              )}
+              {entry && status && !status.wrong && (
+                <div className="hbm-attendance__time-ok">
+                  <CheckCircle2 size={15} /> Chấm đúng giờ quy định
+                </div>
+              )}
             </section>
           );
         })}
@@ -974,7 +1097,7 @@ export default function AttendancePage({
               {result.ok ? (
                 <CheckCircle2 size={100} color="#0F704A" strokeWidth={2.5} />
               ) : (
-                <X size={100} color="#168B5C" strokeWidth={2.5} />
+                <X size={100} color="#dc2626" strokeWidth={2.5} />
               )}
             </div>
             <h2>{result.title}</h2>

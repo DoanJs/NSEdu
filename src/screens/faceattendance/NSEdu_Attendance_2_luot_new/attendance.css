@@ -1037,8 +1037,7 @@
     0 8px 22px rgba(124,30,30, 0.16);
 }
 
-.hbm-attendance .hbm-site-card.is-selected
-.hbm-site-card-title {
+.hbm-attendance .hbm-site-card.is-selected .hbm-site-card-title {
   color: #651818;
   font-weight: 800;
 }
@@ -1079,14 +1078,21 @@
   display: block;
 }
 /* Passkey: trạng thái đăng ký và màn hình xác thực */
-.hbm-attendance__passkey-row button:focus-visible { outline: 3px solid #c4898e; outline-offset: 3px; }
-.hbm-face-wait > .hbm-face-secondary { margin: 12px auto 0; }
+.hbm-attendance__passkey-row button:focus-visible {
+  outline: 3px solid #84c9a0;
+  outline-offset: 3px;
+}
+.hbm-face-wait > .hbm-face-secondary {
+  margin: 12px auto 0;
+}
 
 /* Chấm công vào / ra: hai hàng trong mỗi ca */
 .hbm-attendance__shift-actions .hbm-attendance__shift-bottom:first-child {
   margin-top: 15px;
 }
-.hbm-attendance__shift-actions .hbm-attendance__shift-bottom + .hbm-attendance__shift-bottom {
+.hbm-attendance__shift-actions
+  .hbm-attendance__shift-bottom
+  + .hbm-attendance__shift-bottom {
   margin-top: 12px;
 }
 
@@ -1103,5 +1109,45 @@
 @media (max-width: 420px) {
   .hbm-attendance .hbm-site-grid--single .hbm-site-photo {
     height: 125px;
+  }
+}
+
+/* Four daily punches: schedule compliance */
+.hbm-attendance__schedule-note {
+  font-size: 13px;
+  color: #856969;
+  line-height: 1.65;
+  margin: 0 2px 16px;
+}
+.hbm-attendance__status--wrong {
+  color: #a74a1b;
+  background: #fff0df;
+}
+.hbm-attendance__time-warning,
+.hbm-attendance__time-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hbm-attendance__time-warning {
+  color: #9a451a;
+  background: #fff1e5;
+  border: 1px solid #f4d5b9;
+}
+.hbm-attendance__time-ok {
+  color: #24764a;
+  background: #eff9f2;
+}
+@media (max-width: 540px) {
+  .hbm-attendance__shift-head {
+    flex-wrap: wrap;
+  }
+  .hbm-attendance__shift-bottom {
+    flex-wrap: wrap;
   }
 }

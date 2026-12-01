@@ -1,0 +1,11 @@
+NSXEdu ADMIN – 2 LƯỢT/NGÀY, KHÔNG KHÓA GIỜ
+1. Thay AdminAttendancePage.tsx, AdminAttendance.css, types.ts, index.ts vào module Admin hiện có.
+2. Đọc duy nhất morning/checkIn (sáng vào) và afternoon/checkOut (chiều ra). Các lượt cũ sáng ra/chiều vào bị bỏ qua.
+3. Sáng vào sau 08:05 -> đi muộn. Chiều ra trước 17:00 -> về sớm. Không khóa chấm ngoài giờ.
+4. Ngày đủ: 2 lượt; ngày đúng: 2 lượt và không vi phạm; ngày thiếu: đúng 1 lượt; ngày vi phạm: có lượt muộn/sớm.
+5. Ngày không có lượt nào chỉ hiển thị trong chi tiết ngày; không tự kết luận vắng mặt khi chưa có lịch làm việc.
+6. Tính phút từ recordedAt của máy chủ (làm tròn lên khi có giây lẻ).
+7. Khoảng hiện diện = chiều ra - sáng vào (bao gồm nghỉ trưa), không dùng tính lương.
+8. Giữ ảnh R2 qua getFaceAttendanceEvidence, GPS, SFace, CSV, giao diện desktop/mobile.
+9. types.ts giữ một số trường tương thích tên cũ để không làm hỏng module đang dùng, nhưng giao diện chỉ đánh giá 2 lượt.
+10. Chạy npm run build trong dự án của bạn. Chỉ sửa client Admin, không cần deploy lại CF.

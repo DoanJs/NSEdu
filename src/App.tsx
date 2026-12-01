@@ -35,14 +35,17 @@ import Violation from "./screens/violation/other/Violation_ImageFullscreen";
 import TeacherEvaluationRoute from "./screens/TeacherEvaluation/TeacherEvaluationRoute";
 import { FaceEnrollmentPage } from "./screens/FaceEnrollment";
 import NotFoundPage from "./screens/notfound404/NotFoundPage";
-import AttendancePage from "./screens/faceattendance/Attendance_2_luot_1_co_so/AttendancePage";
+// import AttendancePage from "./screens/faceattendance/Attendance_2_luot_1_co_so/AttendancePage";
 import HomeStudentsBootstrapGreen from "./screens/children/ChildrenScreen_updated";
 import AdminTeachingPage from "./screens/admin/AdminTeaching/new/AdminTeachingPage";
-import { AdminAttendancePage } from "./screens/admin/AdminAttendance_2_luo_1_co_so";
+// import { AdminAttendancePage } from "./screens/admin/AdminAttendance_2_luo_1_co_so";
 import ChildrenMonthlyHoursPage from "./screens/TeachingAttendance/Total/ChildrenMonthlyHoursPage";
 import UserSettingPageAvatar from "./screens/setting/UserSettingPageAvatar";
 import ChangePasswordAvatar from "./screens/dashboard/ChangePasswordAvatar";
 import { icon512 } from "./constants/info";
+import AttendancePage from "./screens/faceattendance/NSEdu_Attendance_2_luot_new/AttendancePage";
+import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
+// import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
 
 type AuthState = {
   user: User | null;
@@ -194,7 +197,7 @@ export default function App() {
                 auth={auth}
                 db={db}
                 functions={functions}
-                logoSrc="/NSXEdu-icon-512x512.png"
+                logoSrc={icon512}
               />
             ) : (
               <Navigate to="/login" replace />
