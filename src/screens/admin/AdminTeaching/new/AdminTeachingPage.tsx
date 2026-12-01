@@ -402,7 +402,7 @@ export default function AdminTeachingPage() {
                   borderRadius: "100%",
                 }}
                 src={icon512}
-                alt="Logo Hoa Ban Mai Edu"
+                alt="Logo NSEdu"
               />
               <span className="hbm-ac-eyebrow">🌸 QUẢN LÝ GIẢNG DẠY</span>
             </Link>

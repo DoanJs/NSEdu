@@ -30,22 +30,19 @@ import { useUserStore } from "./zustand";
 import UserSettingPage from "./screens/setting/Setting";
 import { usePresence } from "./hooks/usePresence";
 import DocumentUpload from "./screens/document/demo/DocumentUpload_updated_NSXEdu_modal";
-import TeachingAttendancePage from "./screens/TeachingAttendance/main/TeachingAttendancePage_BT_TongHop_Card";
-import Violation from "./screens/violation/other/Violation_ImageFullscreen";
+import TeachingAttendancePage from "./screens/TeachingAttendance/main/TeachingAttendancePage_sua_loi_BT";
 import TeacherEvaluationRoute from "./screens/TeacherEvaluation/TeacherEvaluationRoute";
 import { FaceEnrollmentPage } from "./screens/FaceEnrollment";
 import NotFoundPage from "./screens/notfound404/NotFoundPage";
-// import AttendancePage from "./screens/faceattendance/Attendance_2_luot_1_co_so/AttendancePage";
 import HomeStudentsBootstrapGreen from "./screens/children/ChildrenScreen_updated";
 import AdminTeachingPage from "./screens/admin/AdminTeaching/new/AdminTeachingPage";
-// import { AdminAttendancePage } from "./screens/admin/AdminAttendance_2_luo_1_co_so";
 import ChildrenMonthlyHoursPage from "./screens/TeachingAttendance/Total/ChildrenMonthlyHoursPage";
 import UserSettingPageAvatar from "./screens/setting/UserSettingPageAvatar";
 import ChangePasswordAvatar from "./screens/dashboard/ChangePasswordAvatar";
 import { icon512 } from "./constants/info";
 import AttendancePage from "./screens/faceattendance/NSEdu_Attendance_2_luot_new/AttendancePage";
 import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
-// import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
+import Violation from "./screens/violation/other/Violation_ImageFullscreen";
 
 type AuthState = {
   user: User | null;

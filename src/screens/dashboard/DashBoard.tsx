@@ -86,7 +86,6 @@ export default function DashBoard() {
   const { setTargets } = useTargetStore();
   const { setInterventions } = useInterventionStore();
   const { carts, setCarts } = useCartStore();
-  const { setViolations } = useViolationStore();
   const { setComments } = useCommentStore();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -193,22 +192,6 @@ export default function DashBoard() {
         orderBy("createAt", "desc"),
       ],
     });
-  const { data: data_violations, loading: loading_violations } =
-    useFirestoreWithMetaCondition({
-      key: `violationsCache_${user?.id}_${id}`,
-      metaDoc: "violations",
-      id: user?.id,
-      nameCollect: "violations",
-      condition:
-        user?.role === "admin" ? [] : [where("teacherId", "==", user?.id)],
-    });
-
-  useEffect(() => {
-    if (!loading_violations) {
-      setViolations(data_violations as ViolationModel[]);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data_violations, loading_violations]);
   useEffect(() => {
     if (!loading_targets) {
       setTargets(data_targets as TargetModel[]);
@@ -765,7 +748,7 @@ export default function DashBoard() {
           <Outlet />
 
           <footer className="footer">
-            <span>© 2026 © {CENTER_NAME}</span>
+            <span>© 2027 © {CENTER_NAME}</span>
             <span>Phiên bản 1.0.0</span>
           </footer>
         </main>

@@ -1,11 +1,11 @@
 :root {
   --violation-navy: #0F704A;
   --violation-blue: #168B5C;
-  --violation-green: #8a1f1f;
+  --violation-green: #742020;
   --violation-red: #e33d30;
-  --violation-line: #dfe6ef;
-  --violation-soft: #f6f9fc;
-  --violation-text: #14213d;
+  --violation-line: #E8D9DA;
+  --violation-soft: #F7F1F1;
+  --violation-text: #381B1B;
 }
 
 * {
@@ -30,16 +30,16 @@ button {
   grid-template-columns: 350px minmax(0, 1fr);
   gap: 14px;
   color: var(--violation-text);
-  background: #f7f9fc;
+  background: #F7F1F1;
 }
 
 .card {
   min-width: 0;
   overflow: hidden;
   background: #fff;
-  border: 1px solid #e8edf3;
+  border: 1px solid #EBE3E3;
   border-radius: 15px;
-  box-shadow: 0 4px 16px rgba(21, 42, 78, 0.06);
+  box-shadow: 0 4px 16px rgba(85, 22, 22, 0.06);
 }
 
 .section-heading {
@@ -54,7 +54,7 @@ button {
 .section-heading h2 {
   margin: 0;
   font-size: 18px;
-  color: #15325f;
+  color: #551616;
 }
 
 .soft-cloud {
@@ -62,8 +62,8 @@ button {
   right: 18px;
   width: 46px;
   height: 46px;
-  color: #dff1fb;
-  fill: #dff1fb;
+  color: #F4E6E7;
+  fill: #F4E6E7;
 }
 
 .toolbar {
@@ -79,8 +79,8 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #8190a5;
-  border: 1px solid #d7dee8;
+  color: #8F7073;
+  border: 1px solid #E8D9DA;
   border-radius: 10px;
 }
 
@@ -98,9 +98,9 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #1b365e;
-  background: #f7faff;
-  border: 1px solid #ced8e5;
+  color: #742020;
+  background: #F9F0F1;
+  border: 1px solid #E8D9DA;
   border-radius: 10px;
 }
 
@@ -121,14 +121,14 @@ button {
   top: 0;
   z-index: 2;
   padding: 12px 10px;
-  color: #58708c;
+  color: #76595C;
   text-align: left;
-  background: #f6f9fc;
+  background: #F7F1F1;
 }
 
 .teacher-table td {
   padding: 10px;
-  border-bottom: 1px solid #edf0f4;
+  border-bottom: 1px solid #EBE3E3;
 }
 
 .teacher-table tbody tr {
@@ -137,11 +137,11 @@ button {
 }
 
 .teacher-table tbody tr:hover {
-  background: #f4f9ff;
+  background: #F9F0F1;
 }
 
 .teacher-table tbody tr.selected {
-  background: #f7ebec;
+  background: #F4E6E7;
 }
 
 .teacher-cell {
@@ -157,7 +157,7 @@ button {
 
 .teacher-cell small {
   margin-top: 3px;
-  color: #8190a0;
+  color: #8F7073;
 }
 
 .avatar {
@@ -168,7 +168,7 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #ffe8dc;
+  background: #F4E6E7;
 }
 
 .avatar img {
@@ -190,8 +190,8 @@ button {
   align-items: center;
   gap: 14px;
   color: #fff;
-  /* background: linear-gradient(135deg, var(--violation-navy), var(--violation-blue)); */
-  background: green;
+  background: radial-gradient(circle at 92% 15%, #9E5050 0%, transparent 35%),
+    linear-gradient(120deg, #551616, #7E2828);
 }
 
 .profile-main {
@@ -253,7 +253,7 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #16233b;
+  color: #381B1B;
   background: #fff;
   border-radius: 14px;
 }
@@ -301,16 +301,16 @@ button {
 
 .month-row label {
   font-weight: 700;
-  color: #173b6b;
+  color: #742020;
 }
 
 .month-row input,
 .date-cell input {
   min-height: 40px;
   padding: 0 12px;
-  color: #20334f;
+  color: #381B1B;
   background: #fff;
-  border: 1px solid #d6dee8;
+  border: 1px solid #E8D9DA;
   border-radius: 8px;
   outline: none;
 }
@@ -318,13 +318,13 @@ button {
 .month-row input:focus,
 .date-cell input:focus,
 .note-wrap textarea:focus {
-  border-color: #4e86c7;
-  box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.1);
+  border-color: #9E5050;
+  box-shadow: 0 0 0 3px rgba(85, 22, 22, 0.1);
 }
 
 .violation-table {
   overflow: hidden;
-  border: 1px solid #e3e8ef;
+  border: 1px solid #EBE3E3;
   border-radius: 12px;
 }
 
@@ -337,10 +337,10 @@ button {
 
 .violation-head {
   min-height: 40px;
-  color: #173b6b;
+  color: #742020;
   font-size: 12px;
   font-weight: 700;
-  background: #eaf2fb;
+  background: #F4E6E7;
 }
 
 .violation-head span {
@@ -352,7 +352,7 @@ button {
   min-height: 150px;
   padding: 12px 10px;
   gap: 12px;
-  border-bottom: 1px solid #e8edf2;
+  border-bottom: 1px solid #EBE3E3;
 }
 
 .violation-row:last-child {
@@ -360,7 +360,7 @@ button {
 }
 
 .violation-form-row {
-  background: #fbfdff;
+  background: #FEF9F9;
 }
 
 .date-cell {
@@ -394,7 +394,7 @@ button {
   place-items: center;
   color: #fff;
   background: #fff;
-  border: 1px solid #aeb9c7;
+  border: 1px solid #D0979C;
   border-radius: 5px;
 }
 
@@ -404,11 +404,11 @@ button {
 }
 
 .pink {
-  color: #ff6a96;
+  color: #9E5050;
 }
 
 .navy {
-  color: #173b72;
+  color: #742020;
 }
 
 .evidence-wrap,
@@ -433,8 +433,8 @@ button {
 }
 
 .evidence {
-  background: #f7fafc;
-  border: 1px solid #d5dde8;
+  background: #F9F0F1;
+  border: 1px solid #E8D9DA;
 }
 
 .evidence-preview {
@@ -450,14 +450,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: #173b6b;
-  background: #f7fbff;
-  border: 1.5px dashed #8fa9c4;
+  color: #742020;
+  background: #F9F0F1;
+  border: 1.5px dashed #D0979C;
   transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .add-image-card:hover {
-  background: #edf6ff;
+  background: #F4E6E7;
   border-color: var(--violation-blue);
   transform: translateY(-1px);
 }
@@ -485,14 +485,14 @@ button {
   resize: vertical;
   line-height: 1.45;
   background: #fff;
-  border: 1px solid #d6dee7;
+  border: 1px solid #E8D9DA;
   border-radius: 9px;
   outline: none;
 }
 
 .note-wrap p {
   margin: 0;
-  color: #44566e;
+  color: #76595C;
   line-height: 1.5;
 }
 
@@ -517,19 +517,18 @@ button {
 
 .save-btn {
   color: #fff;
-  /* background: var(--violation-navy); */
-  background: green;
-  border: 1px solid var(--violation-navy);
+  background: #742020;
+  border: 1px solid #742020;
 }
 
 .save-btn:hover {
-  background: var(--violation-blue);
+  background: #551616;
 }
 
 .reset-btn {
-  color: #475569;
+  color: #76595C;
   background: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #E8D9DA;
 }
 
 .delete-btn {
@@ -558,7 +557,7 @@ button {
   grid-template-columns: 90px 1fr 1fr 210px 85px;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(135deg, #eaf5ff, #f3fbff);
+  background: linear-gradient(135deg, #F4E6E7, #FEF9F9);
   border-radius: 12px;
 }
 
@@ -569,7 +568,7 @@ button {
 
 .summary-box h3 {
   margin: 0 0 9px;
-  color: #123b74;
+  color: #551616;
 }
 
 .summary-box strong {
@@ -590,7 +589,7 @@ button {
 
 .year-summary {
   padding-left: 24px;
-  border-left: 1px solid #cfdce9;
+  border-left: 1px solid #E8D9DA;
 }
 
 .year-total {
@@ -608,7 +607,7 @@ button {
 
 .year-total small {
   margin-top: 4px;
-  color: #6f7b8a;
+  color: #76595C;
   font-size: 9px;
 }
 
@@ -676,7 +675,7 @@ button {
   .content-grid {
     display: block;
     padding: 10px 10px 24px;
-    background: #f3f7fb;
+    background: #F7F1F1;
   }
 
   .teacher-panel,
@@ -735,9 +734,9 @@ button {
     margin-bottom: 10px;
     padding: 12px;
     background: #fff;
-    border: 1px solid #e2e9f0;
+    border: 1px solid #EBE3E3;
     border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(20, 49, 85, 0.05);
+    box-shadow: 0 4px 12px rgba(85, 22, 22, 0.05);
   }
 
   .teacher-table tr.selected {
@@ -766,14 +765,14 @@ button {
 
   .teacher-cell strong {
     display: block;
-    color: #143361;
+    color: #551616;
     font-size: 14px;
   }
 
   .teacher-cell small {
     display: block;
     margin-top: 3px;
-    color: #8a97a7;
+    color: #8F7073;
     font-size: 10px;
   }
 
@@ -869,20 +868,20 @@ button {
     grid-template-columns: 1fr;
     gap: 13px;
     background: #fff;
-    border: 1px solid #e0e8f0;
+    border: 1px solid #EBE3E3;
     border-radius: 16px;
-    box-shadow: 0 5px 15px rgba(20, 49, 85, 0.06);
+    box-shadow: 0 5px 15px rgba(85, 22, 22, 0.06);
   }
 
   .violation-form-row {
-    border-color: #b8d7f5;
-    background: linear-gradient(180deg, #fbfdff, #f6faff);
+    border-color: #D0979C;
+    background: linear-gradient(180deg, #FEF9F9, #F9F0F1);
   }
 
   .mobile-field-label {
     display: block;
     margin-bottom: 7px;
-    color: #173b6b;
+    color: #742020;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.03em;
@@ -913,7 +912,7 @@ button {
   .type-cell {
     padding: 11px;
     gap: 10px;
-    background: #f7faff;
+    background: #F9F0F1;
     border-radius: 12px;
   }
 
@@ -921,7 +920,7 @@ button {
     padding: 10px;
     font-size: 13px;
     background: #fff;
-    border: 1px solid #e3eaf2;
+    border: 1px solid #EBE3E3;
     border-radius: 9px;
   }
 
@@ -956,8 +955,8 @@ button {
     padding: 16px;
     grid-template-columns: 1fr;
     gap: 10px;
-    border: 1px solid #dbeaf7;
-    box-shadow: 0 5px 14px rgba(36, 79, 120, 0.05);
+    border: 1px solid #E8D9DA;
+    box-shadow: 0 5px 14px rgba(85, 22, 22, 0.05);
   }
 
   .summary-icon,
@@ -990,4 +989,27 @@ button {
   .form-actions {
     flex-direction: column;
   }
+}
+
+/* Đồng bộ màu modal xác nhận xoá, chỉ trong module Violation. */
+.content-grid .custom-modal {
+  color: #381B1B;
+  background: #fff;
+}
+.content-grid .custom-modal .text-green-muted {
+  color: #76595C;
+}
+.content-grid .custom-modal .plan-delete-box {
+  background: #F9F0F1;
+  border-color: #E8D9DA;
+}
+.content-grid .custom-modal .action-btn-soft {
+  color: #742020;
+  background: #F4E6E7;
+  border-color: #E8D9DA;
+}
+.content-grid .custom-modal .action-btn-danger {
+  color: #fff;
+  background: #B53B3B;
+  border-color: #B53B3B;
 }

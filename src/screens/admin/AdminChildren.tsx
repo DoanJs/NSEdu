@@ -58,7 +58,7 @@ export default function ChildrenScreen() {
   useEffect(() => {
     if (childEdit) {
       setForm({
-        fullName: childEdit.fullName,
+        fullName: childEdit?.fullName,
         status: childEdit.status || "studying",
         shortName: childEdit.shortName,
         birth: convertTimestampToDateInput(childEdit.birth),
@@ -70,7 +70,7 @@ export default function ChildrenScreen() {
           const indexTeacher = teachers.findIndex(
             (teacher) => teacher.id === _,
           );
-          return { id: _, fullName: teachers[indexTeacher].fullName };
+          return { id: _, fullName: teachers[indexTeacher]?.fullName };
         }),
       );
     }

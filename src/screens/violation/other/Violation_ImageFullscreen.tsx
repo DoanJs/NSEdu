@@ -62,17 +62,6 @@ type ViolationForm = {
   note: string;
 };
 
-// type SavedViolation = {
-//   id: string;
-//   teacherId: string;
-//   date: string;
-//   types: ViolationType[];
-//   note: string;
-//   images: string[];
-//   createAt: FieldValue | number;
-//   updateAt: FieldValue | number;
-// };
-
 const getToday = (): string => new Date().toISOString().split("T")[0];
 
 const createInitialForm = (): ViolationForm => ({
@@ -464,7 +453,7 @@ function Violation() {
                         style={{ overflow: "hidden" }}
                       >
                         <img
-                          src={teacher.avatar || "/NSXEdu-icon-512x512.png"}
+                          src={teacher.avatar || icon512}
                           alt={teacher.fullName}
                           style={{
                             height: "68px",
@@ -492,7 +481,7 @@ function Violation() {
           <div className="profile-main">
             <div className="profile-avatar" style={{ overflow: "hidden" }}>
               <img
-                src={selectedTeacher?.avatar || "/NSXEdu-icon-512x512.png"}
+                src={selectedTeacher?.avatar || icon512}
                 alt={selectedTeacher?.fullName || "Giáo viên"}
                 style={{
                   height: "90px",
@@ -594,7 +583,7 @@ function Violation() {
                       />
                       <span>Sử dụng điện thoại khi làm việc</span>
                       
-                      <Smartphone size={18} className="navy" style={{color: 'green'}}/>
+                      <Smartphone size={18} className="navy" style={{color: '#168B5C'}}/>
                     </label>
 
                     <label>
@@ -603,7 +592,7 @@ function Violation() {
                         onClick={() => handleToggleType("baby")}
                       />
                       <span>Để trẻ 1 mình</span>
-                      <Baby size={18} className="navy" style={{color: 'orange'}}/>
+                      <Baby size={18} className="navy" style={{color: '#B7791F'}}/>
                     </label>
                     
                     <label>
@@ -621,7 +610,7 @@ function Violation() {
                         onClick={() => handleToggleType("dirty")}
                       />
                       <span>Không hoàn thành công việc được giao</span>
-                      <NotebookText size={18} className="brown"  style={{color: 'red'}}/>
+                      <NotebookText size={18} className="brown"  style={{color: '#B53B3B'}}/>
                     </label>
 
                     <label>
@@ -630,7 +619,7 @@ function Violation() {
                         onClick={() => handleToggleType("document")}
                       />
                       <span>Nộp kế hoạch - báo cáo muộn</span>
-                      <FilePenLine size={18} className="brown" style={{color: 'blue'}}/>
+                      <FilePenLine size={18} className="brown" style={{color: '#742020'}}/>
                     </label>
                   </div>
                 </div>
@@ -742,7 +731,7 @@ function Violation() {
                       <label>
                         <CheckBox checked />
                         <span>Sử dụng điện thoại khi làm việc</span>
-                        <Smartphone size={18} className="navy" style={{color: 'green'}}/>
+                        <Smartphone size={18} className="navy" style={{color: '#168B5C'}}/>
                       </label>
                     )}
 
@@ -750,7 +739,7 @@ function Violation() {
                       <label>
                         <CheckBox checked />
                         <span>Để trẻ 1 mình</span>
-                        <Baby size={18} className="navy" style={{color: 'orange'}}/>
+                        <Baby size={18} className="navy" style={{color: '#B7791F'}}/>
                       </label>
                     )}
 
@@ -766,7 +755,7 @@ function Violation() {
                       <label>
                         <CheckBox checked />
                         <span>Không hoàn thành công việc được giao</span>
-                        <Trash2 size={18} style={{color: 'red'}} />
+                        <Trash2 size={18} style={{color: '#B53B3B'}} />
                       </label>
                     )}
 
@@ -774,7 +763,7 @@ function Violation() {
                       <label>
                         <CheckBox checked />
                         <span>Nộp kế hoạch - báo cáo muộn</span>
-                        <FilePenLine size={18} className="brown" style={{color: 'blue'}}/>
+                        <FilePenLine size={18} className="brown" style={{color: '#742020'}}/>
                       </label>
                     )}
                   </div>
@@ -790,7 +779,7 @@ function Violation() {
                           alt={`Minh chứng ${index + 1}`}
                           className="evidence-preview"
                           onClick={() => setPreviewImage(imageUrl)}
-                          style={{ cursor: "zoom-in" }}
+                          style={{ cursor: "pointer" }}
                           title="Bấm để xem ảnh toàn màn hình"
                           role="button"
                           tabIndex={0}

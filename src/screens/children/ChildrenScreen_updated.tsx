@@ -14,10 +14,11 @@ import { getChildAge, icon512, indexedDBName } from "../../constants/info";
 import { useFirestoreWithMetaCondition } from "../../constants/useFirestoreWithMetaCondition";
 import { auth, db, rtdb } from "../../firebase.config";
 import { ChildrenModel } from "../../models";
-import { useChildrenStore, useTeacherStore, useUserStore } from "../../zustand";
+import { useChildrenStore, useTeacherStore, useUserStore, useViolationStore } from "../../zustand";
 import "./children.css";
 import "./children_updated.css";
 import "./CTV.css";
+import { ViolationModel } from "../../models/ViolationModel";
 
 export default function HomeStudentsBootstrapGreen() {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ export default function HomeStudentsBootstrapGreen() {
   const { teachers, setTeachers } = useTeacherStore();
   const [showNotificationOnly, setShowNotificationOnly] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
-
+  const { setViolations } = useViolationStore();
   const [viewingChildren, setViewingChildren] = useState<any>({});
 
   useEffect(() => {
@@ -71,6 +72,23 @@ export default function HomeStudentsBootstrapGreen() {
       where("status", "==", "pending"),
     ],
   });
+
+    const { data: data_violations, loading: loading_violations } =
+      useFirestoreWithMetaCondition({
+        key: `violationsCache_${user?.id}`,
+        metaDoc: "violations",
+        id: user?.id,
+        nameCollect: "violations",
+        condition:
+          user?.role === "admin" ? [] : [where("teacherId", "==", user?.id)],
+      });
+  
+    useEffect(() => {
+      if (!loading_violations) {
+        setViolations(data_violations as ViolationModel[]);
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data_violations, loading_violations]);
 
   useEffect(() => {
     if (!loading_children) {
