@@ -1,7 +1,7 @@
 import localforage from "localforage";
 
 localforage.config({
-  name: "NSXEdu",
+  name: "NSEdu",
   storeName: "cacheStore",
 });
 

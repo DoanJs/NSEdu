@@ -22,13 +22,13 @@ export default function Logo({ type }: { type: string }) {
         <h5
           className={`logo-name ${authPage ? "logo-name-auth" : whitePage ? "logo-name-white" : "logo-name-small"}`}
         >
-          {FIRST_NAME}
+          {FIRST_NAME} {LAST_NAME}
         </h5>
-        <h5
+        {/* <h5
           className={`logo-name ${authPage ? "logo-name-auth" : whitePage ? "logo-name-white" : "logo-name-small"}`}
         >
           {LAST_NAME}
-        </h5>
+        </h5> */}
       </div>
     </Link>
   );

@@ -1,3 +1,5 @@
+import { icon512 } from "./info";
+
 export const showUIIconTarget = (title: string) => {
   let result: any;
   switch (title) {
@@ -48,7 +50,7 @@ export const showUIIconTarget = (title: string) => {
       break;
 
     default:
-      result = "NSXEdu-icon-192x192.png"; //Kỹ năng xã hội
+      result = icon512; //Kỹ năng xã hội
       break;
   }
   return result;

@@ -379,10 +379,10 @@ export default function AddReportScreen() {
       return;
     }
 
-    if (!teachingContent) {
-      handleToastError("Thiếu nội dung can thiệp");
-      return;
-    }
+    // if (!teachingContent) {
+    //   handleToastError("Thiếu nội dung can thiệp");
+    //   return;
+    // }
 
     // setShowAiModal(false);
     setAiLoading(true);
@@ -656,6 +656,7 @@ export default function AddReportScreen() {
           {!disable && (
             <div className="bottom-actions">
               <button
+              style={{width: "auto"}}
                 className="save-btn"
                 onClick={disable ? undefined : handleSaveReportSaved}
               >

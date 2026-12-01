@@ -1832,7 +1832,7 @@ export default function TeachingAttendancePage() {
                 marginRight: "10px",
               }}
               src={icon512}
-              alt="NSXEdu"
+              alt="NSEdu"
             />
           </Link>
           {/* <span className="ta-bunny">

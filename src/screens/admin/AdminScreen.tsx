@@ -11,6 +11,7 @@ import AdminTarget from "./AdminTarget";
 import AdminTeacher from "./AdminTeacher";
 import AdminTeachingPage from "./AdminTeaching/new/AdminTeachingPage_chua_alert";
 import AdminAttendancePage from "./AdminAttendance_2_luo_1_co_so/AdminAttendancePage";
+import AuditLogsPage from "./AuditLog/AuditLogsPage";
 // import { AdminAttendancePage } from "./AdminAttendance_4_luot";
 
 export default function AdminAllInOne() {
@@ -29,6 +30,7 @@ export default function AdminAllInOne() {
             { key: "admintarget", label: "MỤC TIÊU" },
             { key: "adminplan", label: "KẾ HOẠCH" },
             { key: "adminreport", label: "BÁO CÁO" },
+            { key: "adminauditlog", label: "LỊCH SỬ" },
             { key: "adminbackupdata", label: "BACKUP DATA" },
           ].map((item) => (
             <button
@@ -51,6 +53,7 @@ export default function AdminAllInOne() {
         {tab === "adminreport" && <AdminReport />}
         {tab === "adminteacher" && <AdminTeacher />}
         {tab === "adminmeta" && <AdminMeta />}
+        {tab === "adminauditlog" && <AuditLogsPage />}
         {tab === "adminbackupdata" && <AdminBackupData />}
       </section>
     </>

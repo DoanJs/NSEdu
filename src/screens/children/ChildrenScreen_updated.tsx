@@ -531,7 +531,7 @@ function ChildCard({
                   .map((viewer: any, index: number) => (
                     <img
                       key={`${viewer.uid}-${index}`}
-                      src={viewer.avatar || "/NSXEdu-icon-512x512.png"}
+                      src={viewer.avatar || icon512}
                       className="viewing-avatar"
                       title={`${viewer.fullName} đang xem`}
                     />

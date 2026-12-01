@@ -537,7 +537,7 @@ export default function AttendancePage({
     return (
       <main className="hbm-attendance">
         <div className="hbm-attendance__loading">
-          Vui lòng đăng nhập NSXEdu để chấm công.
+          Vui lòng đăng nhập NSEdu để chấm công.
         </div>
       </main>
     );

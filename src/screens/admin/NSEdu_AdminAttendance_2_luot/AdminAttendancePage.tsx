@@ -40,7 +40,7 @@ import type {
 import "./AdminAttendance.css";
 
 const TZ = "Asia/Ho_Chi_Minh";
-const SITES: Record<string, string> = { cs1: "Cơ sở NSXEdu" };
+const SITES: Record<string, string> = { cs1: "Cơ sở NSEdu" };
 const TURNS: {
   key: TurnKey;
   shift: Shift;
@@ -783,7 +783,7 @@ export default function AdminAttendancePage() {
   const exportData = () => {
     if (!data) return;
     if (view === "monthly")
-      downloadCsv(`NSXEdu_TongHopChamCong_${month}.csv`, [
+      downloadCsv(`NSEdu_TongHopChamCong_${month}.csv`, [
         [
           "Tháng",
           "Giáo viên",
@@ -830,7 +830,7 @@ export default function AdminAttendancePage() {
         ]),
       ]);
     else
-      downloadCsv(`NSXEdu_ChiTietChamCong_${day}.csv`, [
+      downloadCsv(`NSEdu_ChiTietChamCong_${day}.csv`, [
         [
           "Ngày",
           "Giáo viên",
@@ -880,7 +880,7 @@ export default function AdminAttendancePage() {
         <header className="hbm-ac-heading">
           <div>
             <Link to="/" className="hbm-ac-brand">
-              <img src={icon512} alt="Logo NSXEdu" />
+              <img src={icon512} alt="Logo NSEdu" />
               <span className="hbm-ac-eyebrow">
                 NGÔI SAO EDUCATION · QUẢN LÝ NHÂN SỰ
               </span>
