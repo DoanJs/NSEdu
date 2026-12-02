@@ -1926,12 +1926,17 @@ export default function TeachingAttendancePage() {
           )}
 
           {isAdmin && (
+            <>
+            <Link to="/adminteachingattendance" className="ta-summary-link" style={{ marginLeft: 10, backgroundColor: "#d43636", padding: "5px 10px", borderRadius: "5px" }}>
+              <i className="bi bi-share-fill" aria-hidden="true" /> Phân công trẻ
+            </Link>
             <Link to="/children-monthly-hours" className="ta-summary-link">
               <i className="bi bi-menu-button-wide-fill"></i> Tổng hợp
             </Link>
+            </>
           )}
 
-          <div style={{ display: "flex", justifyContent: "center" }}>
+          <div className="teach-right-top">
             <img
               src={teachrighttop}
               alt=""

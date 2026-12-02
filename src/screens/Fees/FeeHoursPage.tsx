@@ -23,7 +23,7 @@ import {
   defaults,
   configLabels,
   getFeeType,
-} from "./calculation";
+} from "./calculation_";
 import "./FeeHoursPage.css";
 import { db } from "../../firebase.config";
 import { useUserStore } from "../../zustand";

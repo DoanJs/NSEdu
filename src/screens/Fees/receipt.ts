@@ -2,7 +2,7 @@ import logo from './logo.webp';
 import top from './receipt-top.png';
 import bottom from './receipt-bottom.webp';
 import right from './receipt-right.png';
-import {amount,total,Receipt} from './calculation';
+import {amount,total,Receipt} from './calculation_';
 export const money=(n:number)=>Number(n||0).toLocaleString('vi-VN');
 const cache:Record<string,Promise<HTMLImageElement>>={};
 function load(src:string){return cache[src]||(cache[src]=new Promise<HTMLImageElement>((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;}).catch(e=>{delete cache[src];throw e;}));}

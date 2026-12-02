@@ -26,6 +26,7 @@ import {
   nextPeriod, previousPeriod, studyDays, dailyHours,
 } from "./calculation";
 import "./FeeHoursPage.css";
+import FeeSummaryPage from "../summary/FeeSummaryPage";
 import { Link } from "react-router-dom";
 import { icon512 } from "../../../constants/info";
 import { db } from "../../../firebase.config";
@@ -52,6 +53,7 @@ const types: Record<string, string> = {
 };
 const canExport = (r: Receipt) => !r.legacyConflict && total(r.items) >= 0;
 export default function FeeHoursPage() {
+  const [showSummary, setShowSummary] = useState(false);
   const { user } = useUserStore();
   const admin = user?.role === "admin";
   const now = new Date();
@@ -184,8 +186,8 @@ export default function FeeHoursPage() {
       year,
       month,
     );
-    const saved = new Map((data.saved || []).map((r) => [r.childId, r]));
-    const prior = new Map((data.prior || []).filter(r=>[42,43,44,50].includes(r.calculationVersion) && r.billingYear===year && r.billingMonth===month).map(r=>[r.childId,r]));
+    const saved = new Map<string, Receipt>((data.saved || []).map((r): [string, Receipt] => [r.childId, r]));
+    const prior = new Map<string, Receipt>((data.prior || []).filter(r=>[42,43,44,50].includes(r.calculationVersion) && r.billingYear===year && r.billingMonth===month).map((r): [string, Receipt] => [r.childId,r]));
     const roster = cs.concat((data.saved||[]).filter(r=>!cs.some(c=>c.id===r.childId)).map(r=>({id:r.childId,fullName:r.childName})));
     return roster
       .map((c) => {
@@ -341,6 +343,18 @@ export default function FeeHoursPage() {
           </select>
         </div>
       </header>
+      {showSummary ? (
+        <FeeSummaryPage
+          receipts={rows.map(({ r }) => r)}
+          year={target.year}
+          month={target.month}
+          ready={ready && !!cfg}
+          busy={busy}
+          onBack={() => setShowSummary(false)}
+          onEdit={open}
+        />
+      ) : (
+      <>
       <section className="nsfee-stats">
         <div>
           Danh sách trẻ<strong>{rows.length}</strong>
@@ -360,6 +374,9 @@ export default function FeeHoursPage() {
           value={search}
           onChange={(e) => S(e.target.value)}
         />
+        <button disabled={busy} onClick={() => setShowSummary(true)}>
+          Tổng hợp học phí
+        </button>
         <button
           disabled={busy || !configLoaded}
           onClick={() => CE({ ...defaults, ...cfg })}
@@ -473,6 +490,10 @@ export default function FeeHoursPage() {
           </article>
         ))}
       </section>
+      </>
+      )}
+      {showSummary && !cfg && configLoaded && <p className="nsfee-warning">Chưa có cấu hình học phí. Quay lại phiếu học phí để thiết lập.</p>}
+      {showSummary && error && <pre role="alert">{error}</pre>}
       {edit && (
         <div className="nsfee-overlay">
           <section className="nsfee-edit-dialog" role="dialog" aria-label="Chỉnh sửa phiếu">

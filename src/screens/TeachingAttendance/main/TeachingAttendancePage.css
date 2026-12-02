@@ -932,3 +932,14 @@
 .ta-table .ta-mode-toggle {
   flex-shrink: 0;
 }
+
+.teach-right-top {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .teach-right-top {
+    display: none;
+  }
+}

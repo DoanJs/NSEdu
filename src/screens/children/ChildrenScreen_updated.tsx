@@ -278,7 +278,7 @@ export default function HomeStudentsBootstrapGreen() {
                   <span>Chấm công trẻ</span>
                 </button>
               )}
-              {isAdmin && (
+              {/* {isAdmin && (
                 <button
                   type="button"
                   className="home-action-tile home-action-attendance"
@@ -288,7 +288,7 @@ export default function HomeStudentsBootstrapGreen() {
                   <i className="bi bi-share-fill" aria-hidden="true" />
                   <span>Phân công trẻ</span>
                 </button>
-              )}
+              )} */}
               {isAdmin && (
                 <button
                   type="button"
