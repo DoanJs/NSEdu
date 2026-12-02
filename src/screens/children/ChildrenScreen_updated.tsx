@@ -235,7 +235,7 @@ export default function HomeStudentsBootstrapGreen() {
             </div>
             {/* <button onClick={addDataToFirebase}>Add Data</button> */}
             <nav className="home-quick-actions" aria-label="Chức năng nhanh">
-              {/* {isAdmin && (
+              {isAdmin && (
                 <button
                   type="button"
                   className="home-action-tile home-action-fee"
@@ -245,7 +245,7 @@ export default function HomeStudentsBootstrapGreen() {
                   <i className="bi bi-cash-coin" aria-hidden="true" />
                   <span>Học phí</span>
                 </button>
-              )} */}
+              )}
               <button
                 type="button"
                 className="home-action-tile home-action-logout"

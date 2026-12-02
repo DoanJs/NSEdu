@@ -43,6 +43,7 @@ import { icon512 } from "./constants/info";
 import AttendancePage from "./screens/faceattendance/NSEdu_Attendance_2_luot_new/AttendancePage";
 import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
 import Violation from "./screens/violation/other/Violation_ImageFullscreen";
+import FeeHoursPage from "./screens/Fees/other/FeeHoursPage";
 
 type AuthState = {
   user: User | null;
@@ -228,7 +229,16 @@ export default function App() {
           }
         />
         <Route path="/violation" element={<Violation />} />
-
+<Route
+          path="/fee"
+          element={
+            isAdmin ? (
+              <FeeHoursPage />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
         <Route
           path="/teachingattendance"
           element={
