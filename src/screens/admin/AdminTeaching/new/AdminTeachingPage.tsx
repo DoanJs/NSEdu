@@ -96,10 +96,11 @@ export default function AdminTeachingPage() {
       setLoading(false);
     };
     const unsubTeachers = onSnapshot(
-      query(collection(db, "users"), 
-      // where("role", "==", "teacher")
-      where("role", "in", ["teacher", "admin"]),
-    ),
+      query(
+        collection(db, "users"),
+        // where("role", "==", "teacher")
+        where("role", "in", ["teacher", "admin"]),
+      ),
       (snapshot) => {
         setTeachers(
           snapshot.docs
@@ -295,7 +296,10 @@ export default function AdminTeachingPage() {
     await applyStatus(assignment, nextStatus);
   };
 
-  const applyStatus = async (assignment: Assignment, nextStatus: AssignmentStatus) => {
+  const applyStatus = async (
+    assignment: Assignment,
+    nextStatus: AssignmentStatus,
+  ) => {
     if (!isAdmin || busy) return;
     setBusy(true);
     setError("");
@@ -311,7 +315,9 @@ export default function AdminTeachingPage() {
       );
       setConfirmAction(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể cập nhật trạng thái.");
+      setError(
+        err instanceof Error ? err.message : "Không thể cập nhật trạng thái.",
+      );
       setConfirmAction(null);
     } finally {
       setBusy(false);
@@ -326,7 +332,8 @@ export default function AdminTeachingPage() {
 
   const applyDelete = async (assignment: Assignment) => {
     if (!isAdmin || busy) return;
-    const childName = childById.get(assignment.childId)?.name || assignment.childId;
+    const childName =
+      childById.get(assignment.childId)?.name || assignment.childId;
     setBusy(true);
     setError("");
     setNotice("");
@@ -385,7 +392,7 @@ export default function AdminTeachingPage() {
   return (
     <main className="at-page">
       <header className="at-header">
-        <div>
+        <div style={{ width: "100%" }}>
           <span className="at-eyebrow">
             <Link
               to="/"
@@ -410,14 +417,33 @@ export default function AdminTeachingPage() {
           <h1>Phân công trẻ cho giáo viên</h1>
           <p>Thêm, chỉnh sửa ca dạy và quản lý trẻ trực tiếp giảng dạy.</p>
         </div>
-        <button
-          className="at-primary"
-          type="button"
-          disabled={!teacherId || busy}
-          onClick={openAdd}
+
+        <div
+          style={{
+            display: "flex",
+            gap: "8px",
+            // width: "10%",
+            justifyContent: "flex-end",
+            alignItems: "center",
+          }}
         >
-          ＋ Thêm trẻ
-        </button>
+          <Link
+            to="/teachingattendance"
+            className="ta-summary-link"
+            style={{ backgroundColor: "#b54545", color: "#ffffff" }}
+          >
+            <i className="bi bi-person-check" aria-hidden="true" /> Chấm công
+            trẻ
+          </Link>
+          <button
+            className="at-primary"
+            type="button"
+            disabled={!teacherId || busy}
+            onClick={openAdd}
+          >
+            ＋ Thêm trẻ
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -606,15 +632,26 @@ export default function AdminTeachingPage() {
             aria-labelledby="at-confirm-title"
             aria-describedby="at-confirm-description"
           >
-            <div className={`at-confirm-icon ${confirmAction.type}`} aria-hidden="true">
+            <div
+              className={`at-confirm-icon ${confirmAction.type}`}
+              aria-hidden="true"
+            >
               {confirmAction.type === "delete" ? "🗑️" : "⚠️"}
             </div>
             <h2 id="at-confirm-title">
-              {confirmAction.type === "delete" ? "Xác nhận xóa phân công" : "Xác nhận ngừng dạy"}
+              {confirmAction.type === "delete"
+                ? "Xác nhận xóa phân công"
+                : "Xác nhận ngừng dạy"}
             </h2>
             <p id="at-confirm-description">
-              {confirmAction.type === "delete" ? "Bạn có chắc chắn muốn xóa vĩnh viễn phân công của" : "Bạn có chắc chắn muốn ngừng phân công của"}{" "}
-              <strong>{childById.get(confirmAction.assignment.childId)?.name || confirmAction.assignment.childId}</strong>?
+              {confirmAction.type === "delete"
+                ? "Bạn có chắc chắn muốn xóa vĩnh viễn phân công của"
+                : "Bạn có chắc chắn muốn ngừng phân công của"}{" "}
+              <strong>
+                {childById.get(confirmAction.assignment.childId)?.name ||
+                  confirmAction.assignment.childId}
+              </strong>
+              ?
             </p>
             <div className="at-confirm-info">
               {confirmAction.type === "delete"
@@ -622,16 +659,29 @@ export default function AdminTeachingPage() {
                 : "Dữ liệu điểm danh trước đây sẽ được giữ nguyên. Bạn có thể kích hoạt lại phân công sau này."}
             </div>
             <div className="at-confirm-actions">
-              <button type="button" className="at-confirm-cancel" disabled={busy} onClick={() => setConfirmAction(null)}>
+              <button
+                type="button"
+                className="at-confirm-cancel"
+                disabled={busy}
+                onClick={() => setConfirmAction(null)}
+              >
                 Hủy
               </button>
               <button
                 type="button"
-                className={confirmAction.type === "delete" ? "at-confirm-delete" : "at-confirm-stop"}
+                className={
+                  confirmAction.type === "delete"
+                    ? "at-confirm-delete"
+                    : "at-confirm-stop"
+                }
                 disabled={busy}
                 onClick={() => void confirmPendingAction()}
               >
-                {busy ? "Đang xử lý..." : confirmAction.type === "delete" ? "Xóa phân công" : "Ngừng dạy"}
+                {busy
+                  ? "Đang xử lý..."
+                  : confirmAction.type === "delete"
+                    ? "Xóa phân công"
+                    : "Ngừng dạy"}
               </button>
             </div>
           </section>
