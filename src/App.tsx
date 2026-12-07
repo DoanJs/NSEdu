@@ -44,6 +44,7 @@ import AttendancePage from "./screens/faceattendance/NSEdu_Attendance_2_luot_new
 import AdminAttendancePage from "./screens/admin/NSEdu_AdminAttendance_2_luot/AdminAttendancePage";
 import Violation from "./screens/violation/other/Violation_ImageFullscreen";
 import FeeHoursPage from "./screens/Fees/other/FeeHoursPage";
+import SalaryPage from "./screens/salary/other/SalaryPage";
 
 type AuthState = {
   user: User | null;
@@ -54,7 +55,7 @@ export default function App() {
   usePresence();
 
   const { setUser, user } = useUserStore();
-  const isAdmin = user&&user.role === "admin"
+  const isAdmin = user && user.role === "admin";
   const [authState, setAuthState] = useState<AuthState>({
     user: null,
     isLoading: true,
@@ -221,24 +222,23 @@ export default function App() {
         <Route
           path="/adminattendance"
           element={
-            isAdmin ? (
-              <AdminAttendancePage />
-            ) : (
-              <Navigate to="/login" replace />
-            )
+            isAdmin ? <AdminAttendancePage /> : <Navigate to="/login" replace />
           }
         />
         <Route path="/violation" element={<Violation />} />
-<Route
+
+        <Route
           path="/fee"
           element={
-            isAdmin ? (
-              <FeeHoursPage />
-            ) : (
-              <Navigate to="/login" replace />
-            )
+            isAdmin ? <FeeHoursPage /> : <Navigate to="/login" replace />
           }
         />
+        
+        <Route
+          path="/salary"
+          element={isAdmin ? <SalaryPage /> : <Navigate to="/login" replace />}
+        />
+        
         <Route
           path="/teachingattendance"
           element={
@@ -263,11 +263,7 @@ export default function App() {
         <Route
           path="/adminteachingattendance"
           element={
-            isAdmin ? (
-              <AdminTeachingPage />
-            ) : (
-              <Navigate to="/login" replace />
-            )
+            isAdmin ? <AdminTeachingPage /> : <Navigate to="/login" replace />
           }
         />
 
@@ -286,11 +282,7 @@ export default function App() {
           <Route
             path="bank"
             element={
-              isAdmin ? (
-                <GoalBankBootstrapGreen />
-              ) : (
-                <Navigate to="/" replace />
-              )
+              isAdmin ? <GoalBankBootstrapGreen /> : <Navigate to="/" replace />
             }
           />
 
@@ -301,34 +293,23 @@ export default function App() {
           <Route path="reportdetail" element={<ReportDetailBootstrapGreen />} />
           <Route path="addreport" element={<AddReportBootstrapGreen />} />
           <Route path="pending" element={<PendingApprovalBootstrapGreen />} />
-          <Route path="cart" element={
-              isAdmin ? (
-                <GoalCartBootstrapGreen />
-              ) : (
-                <Navigate to="/" replace />
-              )
-            }/>
+          <Route
+            path="cart"
+            element={
+              isAdmin ? <GoalCartBootstrapGreen /> : <Navigate to="/" replace />
+            }
+          />
           <Route path="changepassword" element={<ChangePassword />} />
           <Route path="setting" element={<UserSettingPage />} />
           <Route
             path="admin"
-            element={
-              isAdmin ? (
-                <AdminScreen />
-              ) : (
-                <Navigate to="/" replace />
-              )
-            }
+            element={isAdmin ? <AdminScreen /> : <Navigate to="/" replace />}
           />
         </Route>
         <Route
           path="register"
           element={
-            isAdmin ? (
-              <RegisterBootstrapGreen />
-            ) : (
-              <Navigate to="/" replace />
-            )
+            isAdmin ? <RegisterBootstrapGreen /> : <Navigate to="/" replace />
           }
         />
         <Route
