@@ -43,19 +43,19 @@ const SLOTS: {
     shift: "morning",
     action: "checkIn",
     title: "Sáng · Chấm vào",
-    time: "08:05",
-    limit: 485,
+    time: "07:35",
+    limit: 455,
     kind: "late",
-    window: "07:40 – 08:05 (sau 08:05 tính đi muộn)",
+    window: "Đến 07:35 (sau 07:35 tính đi muộn)",
   },
   {
     shift: "afternoon",
     action: "checkOut",
     title: "Chiều · Chấm ra",
-    time: "17:00",
-    limit: 1020,
+    time: "17:30",
+    limit: 1050,
     kind: "early",
-    window: "17:00 – 17:30 (trước 17:00 tính về sớm)",
+    window: "Từ 17:30 (trước 17:30 tính về sớm)",
   },
 ];
 // Chỉ phục vụ hiển thị; dữ liệu báo cáo cần được tính/lưu trên server.
@@ -841,7 +841,7 @@ export default function AttendancePage({
           <span>2 lượt/ngày · Sáng vào, chiều ra</span>
         </div>
         <p className="hbm-attendance__schedule-note">
-          Sáng vào trước 08:05; chiều ra sau 17:00. Ngoài mốc quy định, hệ thống ghi nhận số phút đi muộn, về sớm và báo cho Giám đốc.
+          Sáng vào không muộn hơn 07:35; chiều ra từ 17:30. Ngoài mốc quy định, hệ thống ghi nhận số phút đi muộn, về sớm và báo cho Giám đốc.
         </p>
         {SLOTS.map((slot) => {
           const { shift, action } = slot;
@@ -862,7 +862,7 @@ export default function AttendancePage({
                 <div className="hbm-attendance__shift-label">
                   <strong>{slot.title}</strong>
                   <span>
-                    Giờ quy định: {am ? "Trước 08:05" : "Sau 17:00"} · GPS + Passkey + AI
+                    Giờ quy định: {am ? `Đến ${slot.time}` : `Từ ${slot.time}`} · GPS + Passkey + AI
                   </span>
                 </div>
                 <span

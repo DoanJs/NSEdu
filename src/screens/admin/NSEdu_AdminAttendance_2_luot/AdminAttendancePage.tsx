@@ -55,8 +55,8 @@ const TURNS: {
     shift: "morning",
     action: "checkIn",
     label: "Sáng vào",
-    window: "Tham chiếu trước 08:05",
-    threshold: 485,
+    window: "Tham chiếu trước 07:35",
+    threshold: 455,
     violation: "late",
   },
   {
@@ -64,8 +64,8 @@ const TURNS: {
     shift: "afternoon",
     action: "checkOut",
     label: "Chiều ra",
-    window: "Tham chiếu sau 17:00",
-    threshold: 1020,
+    window: "Tham chiếu sau 17:30",
+    threshold: 1050,
     violation: "early",
   },
 ];
@@ -912,7 +912,7 @@ export default function AdminAttendancePage() {
         <div className="hbm-ac-banner">
           <ShieldCheck size={19} />
           <span>
-            Chấm công 2 lượt: sáng vào sau 08:05 tính muộn, chiều ra trước 17:00
+            Chấm công 2 lượt: sáng vào sau 07:35 tính muộn, chiều ra trước 17:30
             tính về sớm. Lượt không có bản ghi sau giờ không được chấm được đánh
             dấu <b>thiếu lượt</b>, không mặc nhiên kết luận đi muộn hay về sớm.
           </span>

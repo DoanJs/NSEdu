@@ -333,7 +333,7 @@ export default function HomeStudentsBootstrapGreen() {
                   <span>Đánh giá giáo viên</span>
                 </button>
               )}
-              {!isAdmin && (
+              {isAdmin && (
                 <button
                   type="button"
                   className="home-action-tile home-action-rollcall"
