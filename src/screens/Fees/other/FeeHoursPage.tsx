@@ -359,6 +359,7 @@ export default function FeeHoursPage() {
       {showSummary ? (
         <FeeSummaryPage
           receipts={rows.map(({ r }) => r)}
+          avatars={Object.fromEntries(rows.map(({ c }) => [c.id, c.avatar || ""]))}
           year={target.year}
           month={target.month}
           ready={ready && !!cfg}
