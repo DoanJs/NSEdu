@@ -1,3 +1,4 @@
+import { Square, SquareCheck, CalendarDays, Wallet, CreditCard, Users, CircleCheck, CircleDollarSign, Clock, Undo2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import {
   collection,
@@ -54,6 +55,13 @@ const types: Record<string, string> = {
 const canExport = (r: Receipt) => !r.legacyConflict && total(r.items) >= 0;
 export default function FeeHoursPage() {
   const [showSummary, setShowSummary] = useState(false);
+  const [payment, setPayment] = useState<{r:Receipt; date:string; method:string; note:string}|null>(null);
+  const [paymentFilter, setPaymentFilter] = useState("all");
+  const openPayment = (r:Receipt) => {
+    const d = new Date();
+    setPayment({r,date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,method:"transfer",note:""});
+    E("");
+  };
   const { user } = useUserStore();
   const admin = user?.role === "admin";
   const now = new Date();
@@ -98,6 +106,7 @@ export default function FeeHoursPage() {
     LP(period);
     E("");
     F(null);
+    setPayment(null);
     P("");
     const next =
       month === 12
@@ -214,7 +223,7 @@ export default function FeeHoursPage() {
       .sort((a, b) => a.r.childName.localeCompare(b.r.childName, "vi"));
   }, [data, ready, year, month, cfg]);
   const visible = rows.filter((x) =>
-    normalize(x.r.childName).includes(normalize(search)),
+    normalize(x.r.childName).includes(normalize(search)) && (paymentFilter==="all" || !!x.r.payment === (paymentFilter==="paid")),
   );
   const run = async (fn: () => Promise<void>) => {
     B(true);
@@ -227,7 +236,7 @@ export default function FeeHoursPage() {
       B(false);
     }
   };
-  const save = async (r: Receipt, reset = false) => {
+  const save = async (r: Receipt, reset = false, paymentChange = false) => {
     const ref = doc(
       db,
       "nsFeeLiveReceipts",
@@ -239,6 +248,9 @@ export default function FeeHoursPage() {
         throw new Error("Phiếu đã thay đổi. Mở lại để sửa.");
       if (s.exists() && ![42,43,44,50].includes(s.data()?.calculationVersion)) throw new Error("Có phiếu phiên bản cũ trùng ID. Cần sao lưu và chuyển dữ liệu trước khi lưu hoặc lấy lại.");
       if (!reset && r.calculationVersion===50 && r.items.some(i=>i.type==="deduction" && /bán trú|học nhóm/i.test(i.label))) throw new Error("Không khấu trừ học phí bán trú.");
+      if (s.data()?.payment && !paymentChange) throw new Error("Phiếu đã nộp. Hủy xác nhận trước khi chỉnh sửa.");
+      if (paymentChange && !admin) throw new Error("Không có quyền xác nhận.");
+      if (paymentChange && !!s.data()?.payment === !!r.payment) throw new Error("Trạng thái đã thay đổi. Vui lòng mở lại.");
       if (reset) {
         tx.delete(ref);
         return;
@@ -262,7 +274,8 @@ export default function FeeHoursPage() {
         totalFee: total(r.items),
         revision: r.revision + 1,
         updatedAt: serverTimestamp(),
-      });
+        ...(paymentChange ? {paymentUpdatedAt:serverTimestamp(),paymentUpdatedBy:user?.id || ""} : {}),
+      }, {merge:true});
     });
   };
   const update = (n: number, k: keyof Item, v: string | number) =>
@@ -352,23 +365,27 @@ export default function FeeHoursPage() {
           busy={busy}
           onBack={() => setShowSummary(false)}
           onEdit={open}
+          onPayment={openPayment}
         />
       ) : (
       <>
       <section className="nsfee-stats">
         <div>
-          Danh sách trẻ<strong>{rows.length}</strong>
+          <span className="nsfee-stat-label"><Users size={18}/> Danh sách trẻ</span><strong>{rows.length}</strong>
         </div>
         <div>
-          Đã chỉnh sửa
-          <strong>{rows.filter((x) => x.r.revision > 0 && !x.r.legacyConflict).length}</strong>
+          <span className="nsfee-stat-label"><CircleCheck size={18}/> Đã nộp / Tổng số trẻ</span>
+          <strong>{rows.filter(x=>!!x.r.payment).length} / {rows.length}</strong>
         </div>
         <div>
-          Tổng dự tính
+          <span className="nsfee-stat-label"><Wallet size={18}/> Tổng phải thu</span>
           <strong>{money(rows.reduce((s, x) => s + x.r.totalFee, 0))} đ</strong>
         </div>
+      <div><span className="nsfee-stat-label"><CircleDollarSign size={18}/> Đã thu</span><strong>{money(rows.reduce((sum,x)=>sum+(x.r.payment?.amount||0),0))} đ</strong></div>
+        <div><span className="nsfee-stat-label"><Clock size={18}/> Chưa thu</span><strong>{money(rows.filter(x=>!x.r.payment&&!x.r.legacyConflict).reduce((sum,x)=>sum+x.r.totalFee,0))} đ</strong></div>
       </section>
       <div className="nsfee-actions">
+        <select aria-label="Trạng thái thanh toán" value={paymentFilter} onChange={e=>setPaymentFilter(e.target.value)}><option value="all">Tất cả</option><option value="paid">Đã nộp</option><option value="unpaid">Chưa nộp</option></select>
         <input
           placeholder="Tìm tên trẻ"
           value={search}
@@ -453,8 +470,9 @@ export default function FeeHoursPage() {
             </div>
             <div className="nsfee-summary"><span>Tổng thu: {money(total(r.items.filter(i=>i.type!=="deduction")))} đ</span>{total(r.items.filter(i=>i.type==="deduction")) < 0 && <span className="nsfee-deduction">Tổng khấu trừ: {money(-total(r.items.filter(i=>i.type==="deduction")))} đ</span>}</div>
             <div className="nsfee-total">{money(r.totalFee)} đ</div>
+            <label className={"nsfee-payment "+(r.payment?"is-paid":"")}><input type="checkbox" checked={!!r.payment} disabled={busy||!cfg||!canExport(r)} onChange={()=>openPayment(r)}/><span className="nsfee-check-icon" aria-hidden="true">{r.payment?<SquareCheck size={21}/>:<Square size={21}/>}</span><span>Đã nộp{r.payment&&<small><CalendarDays size={13}/> {r.payment.date} · {r.payment.method==="cash"?"Tiền mặt":"Chuyển khoản"}</small>}</span></label>
             <div className="nsfee-actions">
-              <button disabled={busy || !!r.legacyConflict} onClick={() => open(r)}>
+              <button disabled={busy || !!r.legacyConflict || !!r.payment} onClick={() => open(r)}>
                 Sửa
               </button>
               <button
@@ -471,7 +489,7 @@ export default function FeeHoursPage() {
               >
                 PNG
               </button>
-              {r.revision > 0 && !r.legacyConflict && (
+              {r.revision > 0 && !r.legacyConflict && !r.payment && (
                 <button
                   disabled={busy}
                   onClick={() => {
@@ -494,6 +512,27 @@ export default function FeeHoursPage() {
       )}
       {showSummary && !cfg && configLoaded && <p className="nsfee-warning">Chưa có cấu hình học phí. Quay lại phiếu học phí để thiết lập.</p>}
       {showSummary && error && <pre role="alert">{error}</pre>}
+      {payment && (
+        <div className="nsfee-overlay">
+          <section role="dialog" aria-modal="true" aria-label="Xác nhận thanh toán" className="nsfee-payment-dialog">
+            <h2 className="nsfee-pay-title"><span className={"nsfee-pay-emblem "+(payment.r.payment?"is-undo":"")}>{payment.r.payment?<Undo2 size={24}/>:<Wallet size={24}/>}</span>{payment.r.payment?"Hủy xác nhận đã nộp":"Xác nhận đã nộp học phí"}</h2>
+            <p>{payment.r.childName} · Tháng {payment.r.billingMonth ?? target.month}/{payment.r.billingYear ?? target.year}</p>
+            <h3 className="nsfee-pay-amount">{money(payment.r.totalFee)} đ</h3>
+            {payment.r.payment ? <p>Hủy xác nhận sẽ chuyển phiếu về Chưa nộp. Phiếu học phí vẫn được giữ nguyên.</p> : <>
+              <label><span className="nsfee-stat-label"><CalendarDays size={16}/> Ngày nộp</span><input type="date" value={payment.date} disabled={busy} onChange={e=>setPayment({...payment,date:e.target.value})}/></label>
+              <label><span className="nsfee-stat-label"><CreditCard size={16}/> Hình thức</span><select value={payment.method} disabled={busy} onChange={e=>setPayment({...payment,method:e.target.value})}><option value="transfer">Chuyển khoản</option><option value="cash">Tiền mặt</option></select></label>
+              <label>Ghi chú<input value={payment.note} maxLength={500} disabled={busy} onChange={e=>setPayment({...payment,note:e.target.value})}/></label>
+              {payment.r.reconciliation?.needsReview && payment.r.revision===0 && <p>Vui lòng kiểm tra đối soát và khoản trừ trước khi xác nhận. Xác nhận sẽ lưu phiếu hiện tại.</p>}
+            </>}
+            {error&&<p role="alert">{error}</p>}
+            <div className="nsfee-actions"><button className="nsfee-pay-close" disabled={busy} onClick={()=>setPayment(null)}>Đóng</button><button className={payment.r.payment?"nsfee-pay-undo":"nsfee-pay-confirm"} disabled={busy||(!payment.r.payment&&!payment.date)} onClick={()=>run(async()=>{
+              const r=payment.r;
+              await save({...r,payment:r.payment?null:{date:payment.date,method:payment.method,note:payment.note.trim(),amount:total(r.items),confirmedBy:user?.id||""}},false,true);
+              setPayment(null);
+            })}>{busy?"Đang lưu…":payment.r.payment?"Hủy xác nhận":"Xác nhận đã nộp"}</button></div>
+          </section>
+        </div>
+      )}
       {edit && (
         <div className="nsfee-overlay">
           <section className="nsfee-edit-dialog" role="dialog" aria-label="Chỉnh sửa phiếu">

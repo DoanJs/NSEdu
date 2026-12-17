@@ -13,3 +13,35 @@
 .nsfee-edit-dialog .nsfee-edit-footer button:last-child{background:#f5e8ea;color:var(--wine)}
 .nsfee-edit-dialog h3{margin:24px 0 0}
 @media(max-width:480px){.nsfee-edit-dialog .nsfee-edit-add,.nsfee-edit-dialog .nsfee-edit-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nsfee-edit-dialog .nsfee-edit-add button:first-child,.nsfee-edit-dialog .nsfee-edit-footer button:first-child{grid-column:1/-1}}
+
+.nsfee .nsfee-payment{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;color:#475569;margin:8px 0;font-weight:600}
+.nsfee .nsfee-payment.is-paid{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.nsfee .nsfee-payment input[type=checkbox]{width:18px;height:18px;accent-color:#059669;margin:0}
+.nsfee .nsfee-payment small{display:block;font-weight:400}
+.nsfee .nsfee-payment-dialog{max-width:440px;width:calc(100% - 32px)}
+.nsfee .nsfee-payment,.nsfee-summary-check{position:relative;cursor:pointer;transition:background .15s,border-color .15s}
+.nsfee .nsfee-payment input[type=checkbox],.nsfee-summary-check input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.nsfee .nsfee-payment:focus-within,.nsfee-summary-check:focus-within{outline:2px solid #2563eb;outline-offset:3px}
+.nsfee .nsfee-payment:has(input:disabled),.nsfee-summary-check:has(input:disabled){cursor:not-allowed;opacity:.65}
+.nsfee-check-icon,.nsfee-summary-check span{display:inline-flex;flex-shrink:0;color:#94a3b8}
+.is-paid .nsfee-check-icon,.nsfee-summary-check.is-paid span{color:#059669}
+.nsfee .nsfee-payment small{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:11px}
+.nsfee-summary-check{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:6px;background:#f1f5f9}
+.nsfee-summary-check.is-paid{background:#dcfce7}
+.nsfee-stat-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.nsfee .nsfee-stats>div:nth-child(1){background:#eff6ff;color:#1d4ed8}
+.nsfee .nsfee-stats>div:nth-child(2){background:#ecfdf5;color:#047857}
+.nsfee .nsfee-stats>div:nth-child(3){background:#f5f3ff;color:#6d28d9}
+.nsfee .nsfee-stats>div:nth-child(4){background:#e8f7ef;color:#047857}
+.nsfee .nsfee-stats>div:nth-child(5){background:#fff7ed;color:#b45309}
+.nsfee-pay-title{display:flex;align-items:center;gap:12px;font-size:19px!important}
+.nsfee-pay-emblem{display:inline-flex;padding:10px;border-radius:14px;background:#dcfce7;color:#047857;flex-shrink:0}
+.nsfee-pay-emblem.is-undo{background:#fff7ed;color:#b45309}
+.nsfee .nsfee-pay-amount{padding:16px;border-radius:12px;background:#ecfdf5;color:#047857;font-size:24px;margin:12px 0}
+.nsfee .nsfee-payment-dialog .nsfee-pay-confirm{background:#047857;color:white}
+.nsfee .nsfee-payment-dialog .nsfee-pay-undo{background:#b45309;color:white}
+
+/* Neutral secondary action in payment dialogs */
+.nsfee .nsfee-payment-dialog .nsfee-pay-close{background:#e5e7eb;color:#475569;border:1px solid #d1d5db;transition:background .15s ease}
+.nsfee .nsfee-payment-dialog .nsfee-pay-close:hover:not(:disabled){background:#d1d5db;color:#334155}
+.nsfee .nsfee-payment-dialog .nsfee-pay-close:focus-visible{outline:2px solid #94a3b8;outline-offset:2px}

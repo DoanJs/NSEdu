@@ -1,5 +1,6 @@
 export type Item = {type:string; label:string; quantity:number; unitPrice:number; amount:number; note:string};
-export type Receipt = {childId:string; childName:string; year:number; month:number; items:Item[]; totalFee:number; feeType:string; revision:number; legacyConflict?:boolean; billingYear?:number; billingMonth?:number; sourceYear?:number; sourceMonth?:number; reconciliation?:Reconciliation; calculationVersion?:number};
+export type Payment = { date:string; method:string; note:string; amount:number; confirmedBy:string };
+export type Receipt = {payment?:Payment|null;childId:string; childName:string; year:number; month:number; items:Item[]; totalFee:number; feeType:string; revision:number; legacyConflict?:boolean; billingYear?:number; billingMonth?:number; sourceYear?:number; sourceMonth?:number; reconciliation?:Reconciliation; calculationVersion?:number};
 export const num=(v:unknown)=>{const n=Number(v);return Number.isFinite(n)&&n>=0?n:0;};
 export const amount=(i:Item)=>Math.round(num(i.quantity)*num(i.unitPrice))*(i.type==='deduction'?-1:1);
 export const total=(items:Item[])=>items.reduce((s,i)=>s+amount(i),0);
